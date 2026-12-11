@@ -27,7 +27,7 @@ export function Navbar({ isScrolled, activeSection, onNavigate, theme, onToggleT
               onNavigate('home')
             }}
             aria-label="Kalinga Events Home"
-            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-lg"
+            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary rounded-lg"
           >
             <BrandLogo forceLightText={overHero} />
           </a>
@@ -47,10 +47,10 @@ export function Navbar({ isScrolled, activeSection, onNavigate, theme, onToggleT
                   }}
                   className={`nav-link-underline text-[13px] font-medium uppercase tracking-[0.14em] transition-colors duration-300 ${
                     isActive
-                      ? 'text-[#D4AF37]'
+                      ? 'text-gold-primary'
                       : overHero
-                      ? 'text-[#F5F1E8]/90 hover:text-[#E6C88A]'
-                      : 'text-[var(--text-primary)] hover:text-accent'
+                      ? 'text-ivory/90 hover:text-gold-champagne'
+                      : 'text-primary hover:text-accent'
                   }`}
                 >
                   {link.label}
@@ -73,7 +73,7 @@ export function Navbar({ isScrolled, activeSection, onNavigate, theme, onToggleT
                 e.preventDefault()
                 onNavigate('contact')
               }}
-              className="hidden sm:inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#D4AF37] via-[#E6C88A] to-[#B8860B] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#101010] shadow-[var(--shadow-gold)] transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+              className="hidden sm:inline-flex items-center justify-center rounded-full bg-gradient-to-r from-gold-primary via-gold-champagne to-gold-deep px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-obsidian shadow-[var(--shadow-gold)] transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary"
             >
               Book an Event
             </a>
@@ -85,8 +85,8 @@ export function Navbar({ isScrolled, activeSection, onNavigate, theme, onToggleT
               aria-expanded={mobileOpen}
               className={`inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border transition-colors cursor-pointer ${
                 overHero
-                  ? 'border-[#D4AF37]/40 bg-black/30 text-[#F5F1E8] hover:border-[#E6C88A]'
-                  : 'border-gold-subtle bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-gold-strong'
+                  ? 'border-gold-primary/40 bg-black/30 text-ivory hover:border-gold-champagne'
+                  : 'border-gold-subtle bg-bg-card text-primary hover:border-gold-strong'
               }`}
             >
               <Menu className="h-5 w-5" />

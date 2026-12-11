@@ -40,7 +40,7 @@ export default function App() {
     <div className="min-h-screen surface-main">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-[#D4AF37] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#101010]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-gold-primary focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-obsidian"
       >
         Skip to main content
       </a>

@@ -126,7 +126,7 @@ export function ContactForm({ preselectedEventType = '' }) {
   }
 
   const inputBaseClass =
-    'w-full rounded-xl border bg-[var(--bg-main)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-muted/70 transition-colors duration-200 focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]'
+    'w-full rounded-xl border bg-bg-main px-4 py-3 text-sm text-primary placeholder:text-muted/70 transition-colors duration-200 focus:outline-none focus:border-gold-primary focus:ring-1 focus:ring-gold-primary'
 
   const todayIso = new Date().toISOString().split('T')[0]
 
@@ -359,7 +359,7 @@ export function ContactForm({ preselectedEventType = '' }) {
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#E6C88A] to-[#B8860B] px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.16em] text-[#101010] shadow-[var(--shadow-gold)] transition-all duration-300 hover:brightness-105 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+          className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-gold-primary via-gold-champagne to-gold-deep px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.16em] text-obsidian shadow-[var(--shadow-gold)] transition-all duration-300 hover:brightness-105 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
         >
           {status === 'submitting' ? (
             <>
@@ -378,13 +378,13 @@ export function ContactForm({ preselectedEventType = '' }) {
         className='my-10 flex items-center gap-2 justify-center'
         aria-hidden="true"
       >
-        <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#D4AF37]" />
-        <span className="h-1.5 w-1.5 rotate-45 bg-[#D4AF37]" />
-        <span className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[#D4AF37]" />
+        <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-gold-primary" />
+        <span className="h-1.5 w-1.5 rotate-45 bg-gold-primary" />
+        <span className="h-[1px] w-10 bg-gradient-to-l from-transparent to-gold-primary" />
       </div>
       <a
         href="https://wa.me/917008863529"
-        class="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#E6C88A] to-[#B8860B] px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.16em] text-[#101010] shadow-[var(--shadow-gold)] transition-all duration-300 hover:brightness-105 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+        className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-gold-primary via-gold-champagne to-gold-deep px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.16em] text-obsidian shadow-[var(--shadow-gold)] transition-all duration-300 hover:brightness-105 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
         target="_blank"
         rel="noopener noreferrer"
       >

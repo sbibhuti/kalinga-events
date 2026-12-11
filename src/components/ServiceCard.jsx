@@ -41,7 +41,7 @@ export function ServiceCard({ service, onExplore }) {
         />
 
         {/* Floating Gold Icon Badge */}
-        <div className="absolute bottom-4 left-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#D4AF37]/45 bg-black/65 text-[#E6C88A] backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
+        <div className="absolute bottom-4 left-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-gold-primary/45 bg-black/65 text-gold-champagne backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
           <Icon className="h-5 w-5" />
         </div>
       </div>

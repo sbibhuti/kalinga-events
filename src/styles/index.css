@@ -8,6 +8,21 @@
   --color-gold-primary: #D4AF37;
   --color-gold-champagne: #E6C88A;
   --color-gold-deep: #B8860B;
+  --color-obsidian: #101010;
+  --color-ivory: #F5F1E8;
+  --color-sandstone: #B8B2A5;
+}
+
+@theme inline {
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-primary: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-bg-main: var(--bg-main);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-card: var(--bg-card);
+  --color-gold-subtle: var(--border-gold);
+  --color-gold-strong: var(--border-gold-strong);
 }
 
 /* ============================================================
@@ -115,40 +130,26 @@
 /* ============================================================
    Theme Surface & Border Helpers
    ============================================================ */
-.surface-main {
-  background-color: var(--bg-main);
-  color: var(--text-primary);
-  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
-}
+@layer components {
+  .surface-main {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+  }
 
-.surface-secondary {
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
-  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
-}
+  .surface-secondary {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+  }
 
-.surface-card {
-  background-color: var(--bg-card);
-  color: var(--text-primary);
-  border: 1px solid var(--border-gold);
-  box-shadow: var(--shadow-card);
-  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
-}
-
-.border-gold-subtle {
-  border-color: var(--border-gold);
-}
-
-.border-gold-strong {
-  border-color: var(--border-gold-strong);
-}
-
-.text-accent {
-  color: var(--accent);
-}
-
-.text-muted {
-  color: var(--text-secondary);
+  .surface-card {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-gold);
+    box-shadow: var(--shadow-card);
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+  }
 }
 
 /* ============================================================
@@ -165,7 +166,7 @@
   bottom: -4px;
   width: 100%;
   height: 1.5px;
-  background: linear-gradient(90deg, #D4AF37, #E6C88A);
+  background: linear-gradient(90deg, var(--color-gold-primary), var(--color-gold-champagne));
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);

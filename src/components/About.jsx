@@ -60,9 +60,8 @@ export function About({ onNavigate }) {
       className="surface-main py-20 sm:py-28 border-b border-gold-subtle"
     >
       <div
-        className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 reveal-section ${
-          isVisible ? 'is-visible' : ''
-        }`}
+        className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 reveal-section ${isVisible ? 'is-visible' : ''
+          }`}
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left: Editorial Photography Composition */}
@@ -81,16 +80,16 @@ export function About({ onNavigate }) {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
               />
-              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-xl border border-[#D4AF37]/30 bg-black/60 px-4 py-3 backdrop-blur-md">
+              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-xl border border-gold-primary/30 bg-black/60 px-4 py-3 backdrop-blur-md">
                 <div>
-                  <p className="font-samarkan text-lg text-[#E6C88A]">
+                  <p className="font-samarkan text-lg text-gold-champagne">
                     Kalinga Atelier
                   </p>
-                  <p className="text-xs text-[#F5F1E8]/80">
+                  <p className="text-xs text-ivory/80">
                     Bespoke Luxury Weddings &amp; Cultural Productions
                   </p>
                 </div>
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-primary">
                   Est. 2012
                 </span>
               </div>
@@ -99,7 +98,7 @@ export function About({ onNavigate }) {
             {/* Subtle architectural gold offset border */}
             <div
               aria-hidden="true"
-              className="hidden sm:block pointer-events-none absolute -bottom-4 -right-4 -z-10 h-full w-full rounded-2xl border border-[#D4AF37]/25"
+              className="hidden sm:block pointer-events-none absolute -bottom-4 -right-4 -z-10 h-full w-full rounded-2xl border border-gold-primary/25"
             />
           </div>
 
@@ -128,7 +127,7 @@ export function About({ onNavigate }) {
                     key={val.title}
                     className="surface-card rounded-xl p-4 hover:border-gold-strong"
                   >
-                    <div className="mb-2.5 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gold-subtle bg-[#D4AF37]/10 text-accent">
+                    <div className="mb-2.5 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gold-subtle bg-gold-primary/10 text-accent">
                       <IconComponent className="h-4 w-4" />
                     </div>
                     <h3 className="font-editorial text-lg font-semibold text-[var(--text-primary)]">
@@ -149,7 +148,7 @@ export function About({ onNavigate }) {
                   e.preventDefault()
                   onNavigate('services')
                 }}
-                className="inline-flex items-center gap-2.5 rounded-full border border-[#D4AF37]/55 px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent transition-all duration-300 hover:bg-[#D4AF37] hover:text-[#101010] hover:border-[#D4AF37]"
+                className="inline-flex items-center gap-2.5 rounded-full border border-gold-primary/55 px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent transition-all duration-300 hover:bg-accent hover:text-primary"
               >
                 <span>Discover Our Story</span>
                 <ArrowRight className="h-4 w-4" />

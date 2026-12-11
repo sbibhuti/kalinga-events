@@ -31,7 +31,10 @@ export function useTheme() {
 
     const metaTheme = document.querySelector('meta[name="theme-color"]')
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#101010' : '#FAF9F6')
+      const bgMain = window.getComputedStyle(root).getPropertyValue('--bg-main').trim()
+      if (bgMain) {
+        metaTheme.setAttribute('content', bgMain)
+      }
     }
 
     try {

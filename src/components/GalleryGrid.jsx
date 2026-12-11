@@ -16,7 +16,7 @@ export function GalleryGrid({
             type="button"
             onClick={() => onImageClick(item, idx)}
             aria-label={`View ${item.title} (${item.category})`}
-            className={`group relative overflow-hidden rounded-2xl border border-gold-subtle bg-[var(--bg-secondary)] text-left shadow-[var(--shadow-card)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] cursor-pointer ${
+            className={`group relative overflow-hidden rounded-2xl border border-gold-subtle bg-bg-secondary text-left shadow-[var(--shadow-card)] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary cursor-pointer ${
               item.featuredSpan || ''
             }`}
           >
@@ -37,25 +37,25 @@ export function GalleryGrid({
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 border-2 border-transparent rounded-2xl transition-colors duration-300 group-hover:border-[#D4AF37]/50"
+              className="absolute inset-0 border-2 border-transparent rounded-2xl transition-colors duration-300 group-hover:border-gold-primary/50"
             />
 
             {/* Top-right Expand Hint */}
-            <span className="absolute top-3.5 right-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D4AF37]/40 bg-black/50 text-[#E6C88A] opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100">
+            <span className="absolute top-3.5 right-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-primary/40 bg-black/50 text-gold-champagne opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100">
               <Expand className="h-4 w-4" />
             </span>
 
             {/* Bottom Caption Overlay */}
             <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-              <span className="inline-block rounded-full border border-[#D4AF37]/45 bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E6C88A] backdrop-blur-sm">
+              <span className="inline-block rounded-full border border-gold-primary/45 bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-champagne backdrop-blur-sm">
                 {item.category}
               </span>
-              <h3 className="mt-2 font-editorial text-lg sm:text-xl font-semibold text-[#F5F1E8] leading-snug">
+              <h3 className="mt-2 font-editorial text-lg sm:text-xl font-semibold text-ivory leading-snug">
                 {item.title}
               </h3>
               {item.location && (
-                <p className="mt-1 flex items-center gap-1 text-xs text-[#F5F1E8]/75 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <MapPin className="h-3 w-3 text-[#D4AF37]" />
+                <p className="mt-1 flex items-center gap-1 text-xs text-ivory/75 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <MapPin className="h-3 w-3 text-gold-primary" />
                   <span>{item.location}</span>
                 </p>
               )}
@@ -75,7 +75,7 @@ export function GalleryGrid({
           type="button"
           onClick={() => onImageClick(item, idx)}
           aria-label={`Open ${item.title} in lightbox`}
-          className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-gold-subtle bg-[var(--bg-secondary)] text-left shadow-[var(--shadow-card)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] cursor-pointer"
+          className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-gold-subtle bg-bg-secondary text-left shadow-[var(--shadow-card)] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary cursor-pointer"
         >
           <div className={`w-full overflow-hidden ${item.aspect || 'aspect-[4/3]'}`}>
             <img
@@ -94,20 +94,20 @@ export function GalleryGrid({
             className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-65 transition-opacity duration-300 group-hover:opacity-95"
           />
 
-          <span className="absolute top-3.5 right-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D4AF37]/40 bg-black/50 text-[#E6C88A] opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
+          <span className="absolute top-3.5 right-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-primary/40 bg-black/50 text-gold-champagne opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
             <Expand className="h-4 w-4" />
           </span>
 
           <div className="absolute inset-x-0 bottom-0 p-4">
-            <span className="inline-block rounded-full border border-[#D4AF37]/45 bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E6C88A] backdrop-blur-sm">
+            <span className="inline-block rounded-full border border-gold-primary/45 bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-champagne backdrop-blur-sm">
               {item.category}
             </span>
-            <h3 className="mt-1.5 font-editorial text-lg font-semibold text-[#F5F1E8] leading-snug">
+            <h3 className="mt-1.5 font-editorial text-lg font-semibold text-ivory leading-snug">
               {item.title}
             </h3>
             {item.location && (
-              <p className="mt-0.5 flex items-center gap-1 text-xs text-[#F5F1E8]/75">
-                <MapPin className="h-3 w-3 text-[#D4AF37]" />
+              <p className="mt-0.5 flex items-center gap-1 text-xs text-ivory/75">
+                <MapPin className="h-3 w-3 text-gold-primary" />
                 <span>{item.location}</span>
               </p>
             )}

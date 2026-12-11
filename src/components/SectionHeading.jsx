@@ -28,7 +28,7 @@ export function SectionHeading({
             </span>
           )}
           {samarkanAccent && label && (
-            <span className="h-1 w-1 rounded-full bg-[#D4AF37]/60" aria-hidden="true" />
+            <span className="h-1 w-1 rounded-full bg-gold-primary/60" aria-hidden="true" />
           )}
           {label && (
             <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-accent">
@@ -49,9 +49,9 @@ export function SectionHeading({
         }`}
         aria-hidden="true"
       >
-        <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#D4AF37]" />
-        <span className="h-1.5 w-1.5 rotate-45 bg-[#D4AF37]" />
-        <span className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[#D4AF37]" />
+        <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-gold-primary" />
+        <span className="h-1.5 w-1.5 rotate-45 bg-gold-primary" />
+        <span className="h-[1px] w-10 bg-gradient-to-l from-transparent to-gold-primary" />
       </div>
 
       {subtitle && (

@@ -79,7 +79,7 @@ export function GalleryDialog({
             <span className="font-samarkan text-lg sm:text-xl text-accent">
               Smriti &amp; Saundarya
             </span>
-            <span className="hidden sm:inline-block h-1 w-1 rounded-full bg-[#D4AF37]" />
+            <span className="hidden sm:inline-block h-1 w-1 rounded-full bg-gold-primary" />
             <span className="hidden sm:inline-block text-xs uppercase tracking-[0.22em] text-muted">
               Complete Portfolio ({filteredImages.length} Moments)
             </span>
@@ -90,7 +90,7 @@ export function GalleryDialog({
             type="button"
             onClick={onClose}
             aria-label="Close full-screen gallery"
-            className="inline-flex items-center gap-2 rounded-full border border-gold-subtle bg-[var(--bg-card)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-primary)] hover:border-gold-strong hover:text-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full border border-gold-subtle bg-bg-card px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary hover:border-gold-strong hover:text-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary cursor-pointer"
           >
             <span>Close</span>
             <X className="h-4 w-4" />

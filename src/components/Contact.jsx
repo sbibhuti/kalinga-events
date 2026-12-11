@@ -53,10 +53,10 @@ export function Contact({ preselectedEventType }) {
                   className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
                 />
                 <div className="absolute bottom-4 left-5 right-5">
-                  <p className="font-samarkan text-lg text-[#E6C88A]">
+                  <p className="font-samarkan text-lg text-gold-champagne">
                     Private Concierge
                   </p>
-                  <p className="font-editorial text-xl text-[#F5F1E8]">
+                  <p className="font-editorial text-xl text-ivory">
                     By Appointment · Odisha
                   </p>
                 </div>
@@ -64,7 +64,7 @@ export function Contact({ preselectedEventType }) {
 
               <div className="p-6 sm:p-7 space-y-5 divide-y divide-[var(--border-gold)]">
                 <div className="flex items-start gap-4">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold-subtle bg-[#D4AF37]/10 text-accent">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold-subtle bg-gold-primary/10 text-accent">
                     <Mail className="h-4 w-4" />
                   </span>
                   <div>
@@ -81,7 +81,7 @@ export function Contact({ preselectedEventType }) {
                 </div>
 
                 <div className="flex items-start gap-4 pt-5">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold-subtle bg-[#D4AF37]/10 text-accent">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold-subtle bg-gold-primary/10 text-accent">
                     <Phone className="h-4 w-4" />
                   </span>
                   <div>
@@ -98,7 +98,7 @@ export function Contact({ preselectedEventType }) {
                 </div>
 
                 <div className="flex items-start gap-4 pt-5">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold-subtle bg-[#D4AF37]/10 text-accent">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold-subtle bg-gold-primary/10 text-accent">
                     <MapPin className="h-4 w-4" />
                   </span>
                   <div>
@@ -112,7 +112,7 @@ export function Contact({ preselectedEventType }) {
                 </div>
 
                 <div className="flex items-start gap-4 pt-5">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold-subtle bg-[#D4AF37]/10 text-accent">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold-subtle bg-gold-primary/10 text-accent">
                     <Clock className="h-4 w-4" />
                   </span>
                   <div>

@@ -10,14 +10,12 @@ function DietaryBadge({ isVeg }) {
     <span
       title={isVeg ? 'Vegetarian' : 'Non-Vegetarian'}
       aria-label={isVeg ? 'Vegetarian' : 'Non-Vegetarian'}
-      className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] border ${
-        isVeg ? 'border-emerald-500/80' : 'border-rose-500/80'
-      }`}
+      className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] border ${isVeg ? 'border-emerald-500/80' : 'border-rose-500/80'
+        }`}
     >
       <span
-        className={`h-2 w-2 rounded-full ${
-          isVeg ? 'bg-emerald-500' : 'bg-rose-500'
-        }`}
+        className={`h-2 w-2 rounded-full ${isVeg ? 'bg-emerald-500' : 'bg-rose-500'
+          }`}
       />
     </span>
   )
@@ -37,9 +35,8 @@ export function CateringMenu({ onRequestCustomMenu }) {
       className="surface-main py-20 sm:py-28 border-b border-gold-subtle"
     >
       <div
-        className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 reveal-section ${
-          isVisible ? 'is-visible' : ''
-        }`}
+        className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 reveal-section ${isVisible ? 'is-visible' : ''
+          }`}
       >
         <SectionHeading
           label="CULINARY ATELIER"
@@ -63,11 +60,10 @@ export function CateringMenu({ onRequestCustomMenu }) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveId(category.id)}
-                className={`shrink-0 rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium tracking-wide transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? 'bg-gradient-to-r from-[#D4AF37] via-[#E6C88A] to-[#B8860B] text-[#101010] font-semibold shadow-[var(--shadow-gold)]'
-                    : 'surface-card text-[var(--text-primary)] hover:border-gold-strong hover:text-accent'
-                }`}
+                className={`shrink-0 rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium tracking-wide transition-all duration-300 cursor-pointer ${isActive
+                  ? 'bg-gradient-to-r from-gold-primary via-gold-champagne to-gold-deep text-obsidian font-semibold shadow-[var(--shadow-gold)]'
+                  : 'surface-card text-primary hover:border-gold-strong hover:text-accent'
+                  }`}
               >
                 {category.label}
               </button>
@@ -99,11 +95,11 @@ export function CateringMenu({ onRequestCustomMenu }) {
                 className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"
               />
               <div className="absolute bottom-0 left-0 right-0 p-6">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E6C88A]">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-champagne">
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>{activeCategory.label}</span>
                 </span>
-                <p className="mt-1.5 font-editorial text-2xl text-[#F5F1E8]">
+                <p className="mt-1.5 font-editorial text-2xl text-ivory">
                   {activeCategory.subtitle}
                 </p>
               </div>
@@ -142,7 +138,7 @@ export function CateringMenu({ onRequestCustomMenu }) {
                       </div>
 
                       {item.tag && (
-                        <span className="rounded-full border border-gold-subtle bg-[#D4AF37]/10 px-3 py-0.5 text-[11px] font-medium uppercase tracking-[0.14em] text-accent">
+                        <span className="rounded-full border border-gold-subtle bg-gold-primary/10 px-3 py-0.5 text-[11px] font-medium uppercase tracking-[0.14em] text-accent">
                           {item.tag}
                         </span>
                       )}
@@ -157,27 +153,28 @@ export function CateringMenu({ onRequestCustomMenu }) {
             </div>
 
             {/* Footer Note + CTA */}
-            <div className="mt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-gold-subtle bg-[var(--bg-secondary)]/65 px-5 py-4">
-              <div className="flex items-center gap-4 text-xs text-muted">
-                <span className="inline-flex items-center gap-1.5">
-                  <DietaryBadge isVeg={true} /> Vegetarian
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <DietaryBadge isVeg={false} /> Non-Vegetarian
-                </span>
-                <span className="hidden md:inline">· Bespoke Jain &amp; allergen menus available</span>
-              </div>
 
-              <button
-                type="button"
-                onClick={onRequestCustomMenu}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#E6C88A] to-[#B8860B] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#101010] shadow-[var(--shadow-gold)] transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5 cursor-pointer"
-              >
-                <span>Request a Custom Menu</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
           </div>
+        </div>
+        <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-gold-subtle bg-[var(--bg-secondary)]/65 px-5 py-4 sm:py-6">
+          <div className="flex items-center gap-4 text-xs sm:text-sm text-muted">
+            <span className="inline-flex items-center gap-1.5">
+              <DietaryBadge isVeg={true} /> Vegetarian
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <DietaryBadge isVeg={false} /> Non-Vegetarian
+            </span>
+            <span className="hidden md:inline">· Bespoke Jain &amp; allergen menus available</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={onRequestCustomMenu}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold-primary via-gold-champagne to-gold-deep px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-obsidian shadow-[var(--shadow-gold)] transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5 cursor-pointer"
+          >
+            <span>Request a Custom Menu</span>
+            <ArrowRight className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </section>

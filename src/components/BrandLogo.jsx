@@ -20,12 +20,12 @@ export function BrandLogo({ forceLightText = false, size = 'md' }) {
       <span className="flex flex-col leading-none">
         <span
           className={`font-samarkan tracking-wider ${isCompact ? 'text-xl' : 'text-2xl'
-            } bg-gradient-to-r from-[#E6C88A] via-[#D4AF37] to-[#B8860B] bg-clip-text text-transparent`}
+            } bg-gradient-to-r from-gold-champagne via-gold-primary to-gold-deep bg-clip-text text-transparent`}
         >
           Kalinga
         </span>
         <span
-          className={`mt-0.5 text-[9px] font-medium uppercase tracking-[0.28em] transition-colors duration-300 ${forceLightText ? 'text-[#E6C88A]/90' : 'text-muted'
+          className={`mt-0.5 text-[9px] font-medium uppercase tracking-[0.28em] transition-colors duration-300 ${forceLightText ? 'text-gold-champagne/90' : 'text-muted'
             }`}
         >
           Events & Planning

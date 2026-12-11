@@ -80,13 +80,13 @@ export function MobileMenu({
                   style={{ transitionDelay: isOpen ? `${idx * 35}ms` : '0ms' }}
                   className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-all duration-200 ${
                     isActive
-                      ? 'bg-[#D4AF37]/12 text-accent border border-gold-subtle'
-                      : 'text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] hover:text-accent'
+                      ? 'bg-gold-primary/12 text-accent border border-gold-subtle'
+                      : 'text-primary hover:bg-bg-secondary hover:text-accent'
                   }`}
                 >
                   <span>{link.label}</span>
                   {isActive && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-gold-primary" />
                   )}
                 </a>
               )
@@ -109,7 +109,7 @@ export function MobileMenu({
               onNavigate('contact')
               onClose()
             }}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#E6C88A] to-[#B8860B] px-5 py-3 text-sm font-semibold text-[#101010] shadow-[var(--shadow-gold)] transition-transform duration-300 hover:scale-[1.02]"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold-primary via-gold-champagne to-gold-deep px-5 py-3 text-sm font-semibold text-obsidian shadow-[var(--shadow-gold)] transition-transform duration-300 hover:scale-[1.02]"
           >
             <span>Book an Event</span>
             <ArrowRight className="h-4 w-4" />
