@@ -28,7 +28,7 @@ export function About({ onNavigate }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left: Editorial Photography Composition */}
           <div className="lg:col-span-6 relative">
-            <div className="relative overflow-hidden rounded-2xl border border-gold-subtle bg-[var(--bg-secondary)] aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] shadow-[var(--shadow-card)]">
+            <div className="relative overflow-hidden rounded-2xl border border-gold-subtle bg--bg-secondary aspect-4/5 sm:aspect-5/4 lg:aspect-4/5 shadow-(--shadow-card)">
               <img
                 src={ABOUT_CONTENT.image}
                 alt={ABOUT_CONTENT.imageAlt}
@@ -40,7 +40,7 @@ export function About({ onNavigate }) {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
+                className="absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-transparent"
               />
               <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-xl border border-gold-primary/30 bg-black/60 px-4 py-3 backdrop-blur-md">
                 <div>
@@ -92,7 +92,7 @@ export function About({ onNavigate }) {
                     <div className="mb-2.5 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gold-subtle bg-gold-primary/10 text-accent">
                       <IconComponent className="h-4 w-4" />
                     </div>
-                    <h3 className="font-editorial text-lg font-semibold text-[var(--text-primary)]">
+                    <h3 className="font-editorial text-lg font-semibold text-primary">
                       {val.title}
                     </h3>
                     <p className="mt-1 text-xs leading-relaxed text-muted">
@@ -110,7 +110,9 @@ export function About({ onNavigate }) {
                   e.preventDefault();
                   onNavigate("services");
                 }}
-                className="inline-flex items-center gap-2.5 rounded-full border border-gold-primary/55 px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent transition-all duration-300 hover:bg-accent hover:text-primary"
+                variant="secondary"
+                size="md"
+                className="gap-2.5 text-xs font-semibold uppercase tracking-[0.18em]"
               >
                 <span>Discover Our Story</span>
                 <ArrowRight className="h-4 w-4" />
@@ -124,7 +126,7 @@ export function About({ onNavigate }) {
           ref={statsRef}
           className="mt-16 sm:mt-20 rounded-2xl surface-card px-6 py-8 sm:px-10 sm:py-10"
         >
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-[var(--border-gold)]">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-gold-subtle">
             {ABOUT_CONTENT.stats.map((stat) => (
               <div key={stat.label} className="text-center lg:px-6">
                 <p className="font-editorial text-4xl sm:text-5xl font-semibold text-accent">

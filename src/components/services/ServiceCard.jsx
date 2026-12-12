@@ -1,4 +1,4 @@
-import React from 'react'
+import React from "react";
 import {
   ArrowUpRight,
   BriefcaseBusiness,
@@ -7,10 +7,10 @@ import {
   Palette,
   Sparkles,
   UtensilsCrossed,
-} from 'lucide-react'
-import { FALLBACK_GALLERY_IMAGE } from '../../data/galleryImages'
-import { Button } from '../ui/Button'
-import { Chip } from '../ui/Chip'
+} from "lucide-react";
+import { FALLBACK_GALLERY_IMAGE } from "../../data/galleryImages";
+import { Button } from "../ui/Button";
+import { Chip } from "../ui/Chip";
 
 const ICON_MAP = {
   HeartHandshake,
@@ -19,27 +19,27 @@ const ICON_MAP = {
   Palette,
   UtensilsCrossed,
   Compass,
-}
+};
 
 export function ServiceCard({ service, onExplore }) {
-  const Icon = ICON_MAP[service.icon] || Sparkles
+  const Icon = ICON_MAP[service.icon] || Sparkles;
 
   return (
     <article className="group surface-card flex flex-col overflow-hidden rounded-2xl hover:-translate-y-1 hover:border-gold-strong">
       {/* Image Container */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-secondary)]">
+      <div className="relative aspect-16/10 w-full overflow-hidden bg-bg-secondary">
         <img
           src={service.image}
           alt={service.imageAlt}
           loading="lazy"
           onError={(e) => {
-            e.currentTarget.src = FALLBACK_GALLERY_IMAGE
+            e.currentTarget.src = FALLBACK_GALLERY_IMAGE;
           }}
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"
+          className="absolute inset-0 bg-linear-to-t from-black/65 via-black/15 to-transparent"
         />
 
         {/* Floating Gold Icon Badge */}
@@ -51,7 +51,7 @@ export function ServiceCard({ service, onExplore }) {
       {/* Card Body */}
       <div className="flex flex-1 flex-col justify-between p-6">
         <div>
-          <h3 className="font-editorial text-2xl font-semibold text-[var(--text-primary)] group-hover:text-accent transition-colors">
+          <h3 className="font-editorial text-2xl font-semibold text-primary group-hover:text-accent transition-colors">
             {service.title}
           </h3>
           <p className="mt-2.5 text-sm leading-relaxed text-muted">
@@ -62,9 +62,7 @@ export function ServiceCard({ service, onExplore }) {
             <ul className="mt-4 flex flex-wrap gap-1.5">
               {service.highlights.map((tag) => (
                 <li key={tag}>
-                  <Chip
-                    className="rounded-full border border-gold-subtle bg-[var(--bg-secondary)]/70 px-2.5 py-0.5 text-[11px] font-medium text-muted"
-                  >
+                  <Chip className="rounded-full border border-gold-subtle bg-(--bg-secondary)/70 px-2.5 py-0.5 text-[11px] font-medium text-muted">
                     {tag}
                   </Chip>
                 </li>
@@ -77,7 +75,8 @@ export function ServiceCard({ service, onExplore }) {
           <Button
             type="button"
             onClick={() => onExplore(service.title)}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-accent transition-all duration-300 hover:gap-2.5 cursor-pointer"
+            variant="ghost"
+            className="gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-300 hover:gap-2.5"
           >
             <span>Explore More</span>
             <ArrowUpRight className="h-4 w-4" />
@@ -85,5 +84,5 @@ export function ServiceCard({ service, onExplore }) {
         </div>
       </div>
     </article>
-  )
+  );
 }

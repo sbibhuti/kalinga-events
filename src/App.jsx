@@ -41,7 +41,7 @@ export default function App() {
     <div className="min-h-screen surface-main">
       <AnchorLink
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-gold-primary focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-obsidian"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-70 focus:rounded-full focus:bg-gold-primary focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-obsidian"
       >
         Skip to main content
       </AnchorLink>

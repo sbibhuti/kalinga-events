@@ -22,8 +22,8 @@ export function Navbar({
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? "bg-[var(--bg-nav-scrolled)] backdrop-blur-md border-b border-gold-subtle shadow-sm py-3"
-            : "bg-gradient-to-b from-black/70 via-black/35 to-transparent py-4 sm:py-5"
+            ? "bg-(--bg-nav-scrolled) backdrop-blur-md border-b border-gold-subtle shadow-sm py-3"
+            : "bg-linear-to-b from-black/70 via-black/35 to-transparent py-4 sm:py-5"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -84,17 +84,21 @@ export function Navbar({
                 e.preventDefault();
                 onNavigate("contact");
               }}
-              className="hidden sm:inline-flex items-center justify-center rounded-full bg-gradient-to-r from-gold-primary via-gold-champagne to-gold-deep px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-obsidian shadow-[var(--shadow-gold)] transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary"
+              variant="primary"
+              size="sm"
+              className="hidden px-5 py-2.5 tracking-[0.14em] sm:inline-flex"
             >
               Book an Event
             </AnchorLink>
 
             <Button
               type="button"
+              variant="icon"
+              size="icon"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
-              className={`inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border transition-colors cursor-pointer ${
+              className={`lg:hidden border ${
                 overHero
                   ? "border-gold-primary/40 bg-black/30 text-ivory hover:border-gold-champagne"
                   : "border-gold-subtle bg-bg-card text-primary hover:border-gold-strong"

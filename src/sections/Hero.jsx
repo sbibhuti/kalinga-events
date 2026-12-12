@@ -1,9 +1,9 @@
-import React from 'react'
-import { ArrowRight, ChevronDown, Sparkles } from 'lucide-react'
-import { HERO_CONTENT } from '../data/navigation'
-import { FALLBACK_GALLERY_IMAGE } from '../data/galleryImages'
-import { AnchorLink } from '../components/ui/AnchorLink'
-import { Chip } from '../components/ui/Chip'
+import React from "react";
+import { ArrowRight, ChevronDown, Sparkles } from "lucide-react";
+import { HERO_CONTENT } from "../data/navigation";
+import { FALLBACK_GALLERY_IMAGE } from "../data/galleryImages";
+import { AnchorLink } from "../components/ui/AnchorLink";
+import { Chip } from "../components/ui/Chip";
 
 export function Hero({ onNavigate }) {
   return (
@@ -18,15 +18,15 @@ export function Hero({ onNavigate }) {
         alt={HERO_CONTENT.backgroundAlt}
         fetchPriority="high"
         onError={(e) => {
-          e.currentTarget.src = FALLBACK_GALLERY_IMAGE
+          e.currentTarget.src = FALLBACK_GALLERY_IMAGE;
         }}
-        className="absolute inset-0 h-full w-full object-cover object-center scale-[1.03] transition-transform duration-[1800ms] ease-out"
+        className="absolute inset-0 h-full w-full object-cover object-center scale-[1.03] transition-transform duration-1800 ease-out"
       />
 
       {/* Layered dark editorial gradient overlay for guaranteed legibility */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-obsidian/90"
+        className="absolute inset-0 bg-linear-to-b from-black/75 via-black/55 to-obsidian/90"
       />
       <div
         aria-hidden="true"
@@ -39,7 +39,7 @@ export function Hero({ onNavigate }) {
         <Chip
           as="div"
           className="animate-fade-up inline-flex items-center gap-2.5 rounded-full border border-gold-primary/35 bg-black/45 px-4 py-1.5 backdrop-blur-md"
-          style={{ animationDelay: '60ms' }}
+          style={{ animationDelay: "60ms" }}
         >
           <Sparkles className="h-3.5 w-3.5 text-gold-champagne" />
           <span className="font-samarkan text-base sm:text-lg text-gold-champagne tracking-wider">
@@ -50,7 +50,7 @@ export function Hero({ onNavigate }) {
         {/* Uppercase Tagline */}
         <p
           className="animate-fade-up mt-5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.34em] text-gold-champagne"
-          style={{ animationDelay: '140ms' }}
+          style={{ animationDelay: "140ms" }}
         >
           {HERO_CONTENT.tagline}
         </p>
@@ -58,15 +58,15 @@ export function Hero({ onNavigate }) {
         {/* Main Display Headline */}
         <h1
           className="animate-fade-up mt-4 font-editorial text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.08] text-ivory"
-          style={{ animationDelay: '220ms' }}
+          style={{ animationDelay: "220ms" }}
         >
-          Creating{' '}
-          <span className="italic font-normal bg-gradient-to-r from-gold-champagne via-gold-primary to-gold-champagne bg-clip-text text-transparent">
+          Creating{" "}
+          <span className="italic font-normal bg-linear-to-r from-gold-champagne via-gold-primary to-gold-champagne bg-clip-text text-transparent">
             Moments.
           </span>
           <br />
-          Crafting{' '}
-          <span className="italic font-normal bg-gradient-to-r from-gold-champagne via-gold-primary to-gold-champagne bg-clip-text text-transparent">
+          Crafting{" "}
+          <span className="italic font-normal bg-linear-to-r from-gold-champagne via-gold-primary to-gold-champagne bg-clip-text text-transparent">
             Memories.
           </span>
         </h1>
@@ -74,7 +74,7 @@ export function Hero({ onNavigate }) {
         {/* Supporting Description */}
         <p
           className="animate-fade-up mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-ivory/85"
-          style={{ animationDelay: '300ms' }}
+          style={{ animationDelay: "300ms" }}
         >
           {HERO_CONTENT.description}
         </p>
@@ -82,15 +82,17 @@ export function Hero({ onNavigate }) {
         {/* Dual Action CTAs */}
         <div
           className="animate-fade-up mt-9 flex flex-col sm:flex-row items-center justify-center gap-4"
-          style={{ animationDelay: '380ms' }}
+          style={{ animationDelay: "380ms" }}
         >
           <AnchorLink
             href="#services"
             onClick={(e) => {
-              e.preventDefault()
-              onNavigate('services')
+              e.preventDefault();
+              onNavigate("services");
             }}
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-gold-primary via-gold-champagne to-gold-deep px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-obsidian shadow-[0_12px_32px_-8px_rgba(212,175,55,0.45)] transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5"
+            variant="primary"
+            size="lg"
+            className="w-full gap-2.5 tracking-[0.14em] shadow-[0_12px_32px_-8px_rgba(212,175,55,0.45)] sm:w-auto"
           >
             <span>{HERO_CONTENT.primaryCta}</span>
             <ArrowRight className="h-4 w-4" />
@@ -99,10 +101,12 @@ export function Hero({ onNavigate }) {
           <AnchorLink
             href="#contact"
             onClick={(e) => {
-              e.preventDefault()
-              onNavigate('contact')
+              e.preventDefault();
+              onNavigate("contact");
             }}
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-gold-primary/65 bg-black/35 px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-ivory backdrop-blur-sm transition-all duration-300 hover:border-gold-champagne hover:bg-gold-primary/15 hover:-translate-y-0.5"
+            variant="secondary"
+            size="lg"
+            className="w-full tracking-[0.14em] sm:w-auto"
           >
             <span>{HERO_CONTENT.secondaryCta}</span>
           </AnchorLink>
@@ -113,15 +117,17 @@ export function Hero({ onNavigate }) {
       <AnchorLink
         href="#about"
         onClick={(e) => {
-          e.preventDefault()
-          onNavigate('about')
+          e.preventDefault();
+          onNavigate("about");
         }}
         aria-label="Scroll to About Us section"
         className="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-gold-champagne/85 hover:text-gold-champagne transition-colors"
       >
-        <span className="text-[10px] uppercase tracking-[0.28em]">Discover</span>
+        <span className="text-[10px] uppercase tracking-[0.28em]">
+          Discover
+        </span>
         <ChevronDown className="h-5 w-5 animate-float-slow" />
       </AnchorLink>
     </section>
-  )
+  );
 }

@@ -179,7 +179,9 @@ export function CateringMenu({ onRequestCustomMenu }) {
           <Button
             type="button"
             onClick={onRequestCustomMenu}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-gold-primary via-gold-champagne to-gold-deep px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-obsidian shadow-[var(--shadow-gold)] transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5 cursor-pointer"
+            variant="primary"
+            size="md"
+            className="tracking-[0.14em]"
           >
             <span>Request a Custom Menu</span>
             <ArrowRight className="h-4 w-4" />

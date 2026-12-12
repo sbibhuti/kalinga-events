@@ -64,7 +64,9 @@ export function Gallery() {
             ref={viewAllButtonRef}
             type="button"
             onClick={() => setIsDialogOpen(true)}
-            className="inline-flex items-center gap-2.5 rounded-full border border-gold-primary/60 bg-gradient-to-r from-gold-primary via-gold-champagne to-gold-deep px-8 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-obsidian shadow-[var(--shadow-gold)] transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary cursor-pointer"
+            variant="primary"
+            size="lg"
+            className="gap-2.5 border border-gold-primary/60 px-8 text-xs tracking-[0.16em] sm:text-sm"
           >
             <span>View All Gallery</span>
             <Plus className="h-4 w-4" />

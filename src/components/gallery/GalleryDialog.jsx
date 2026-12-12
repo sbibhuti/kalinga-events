@@ -76,7 +76,7 @@ export function GalleryDialog({
       className="fixed inset-0 z-50 flex flex-col surface-main animate-fade-scale"
     >
       {/* Top Bar */}
-      <div className="sticky top-0 z-20 border-b border-gold-subtle bg-[var(--bg-main)]/95 backdrop-blur-md">
+      <div className="sticky top-0 z-20 border-b border-gold-subtle bg-(--bg-main)/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center gap-3">
             <span className="font-samarkan text-lg sm:text-xl text-accent">
@@ -93,7 +93,9 @@ export function GalleryDialog({
             type="button"
             onClick={onClose}
             aria-label="Close full-screen gallery"
-            className="inline-flex items-center gap-2 rounded-full border border-gold-subtle bg-bg-card px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary hover:border-gold-strong hover:text-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary cursor-pointer"
+            variant="secondary"
+            size="sm"
+            className="tracking-[0.16em]"
           >
             <span>Close</span>
             <X className="h-4 w-4" />
@@ -111,7 +113,7 @@ export function GalleryDialog({
             </p>
             <h2
               id="full-gallery-title"
-              className="mt-2 font-editorial text-3xl sm:text-5xl font-semibold text-[var(--text-primary)]"
+              className="mt-2 font-editorial text-3xl sm:text-5xl font-semibold text-primary"
             >
               Our Moments, Our Stories
             </h2>

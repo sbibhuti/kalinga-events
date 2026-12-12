@@ -59,9 +59,11 @@ export function MobileMenu({
             <BrandLogo size="sm" />
             <Button
               type="button"
+              variant="icon"
+              size="icon"
               onClick={onClose}
               aria-label="Close navigation menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-subtle text-[var(--text-primary)] hover:border-gold-strong hover:text-accent transition-colors cursor-pointer"
+              className="border border-gold-subtle text-primary hover:border-gold-strong hover:text-accent"
             >
               <X className="h-5 w-5" />
             </Button>
@@ -111,7 +113,9 @@ export function MobileMenu({
               onNavigate("contact");
               onClose();
             }}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold-primary via-gold-champagne to-gold-deep px-5 py-3 text-sm font-semibold text-obsidian shadow-[var(--shadow-gold)] transition-transform duration-300 hover:scale-[1.02]"
+            variant="primary"
+            size="md"
+            className="w-full px-5 normal-case shadow-(--shadow-gold) transition-transform hover:translate-y-0 hover:scale-[1.02]"
           >
             <span>Book an Event</span>
             <ArrowRight className="h-4 w-4" />

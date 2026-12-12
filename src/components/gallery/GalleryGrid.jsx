@@ -7,14 +7,14 @@ import { Chip } from "../ui/Chip";
 export function GalleryGrid({ images, onImageClick, variant = "preview" }) {
   if (variant === "preview") {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[230px] sm:auto-rows-[250px] gap-4 sm:gap-5 grid-flow-dense">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-57.5 sm:auto-rows-62.5 gap-4 sm:gap-5 grid-flow-dense">
         {images.map((item, idx) => (
           <Button
             key={item.id}
             type="button"
             onClick={() => onImageClick(item, idx)}
             aria-label={`View ${item.title} (${item.category})`}
-            className={`group relative overflow-hidden rounded-2xl border border-gold-subtle bg-bg-secondary text-left shadow-[var(--shadow-card)] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary cursor-pointer ${
+            className={`group relative overflow-hidden rounded-2xl border border-gold-subtle bg-bg-secondary text-left shadow-(--shadow-card) focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary cursor-pointer ${
               item.featuredSpan || ""
             }`}
           >
@@ -31,7 +31,7 @@ export function GalleryGrid({ images, onImageClick, variant = "preview" }) {
             {/* Subtle persistent bottom gradient + stronger gold-accented hover overlay */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-65 transition-opacity duration-300 group-hover:opacity-95"
+              className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-65 transition-opacity duration-300 group-hover:opacity-95"
             />
             <div
               aria-hidden="true"
@@ -73,10 +73,10 @@ export function GalleryGrid({ images, onImageClick, variant = "preview" }) {
           type="button"
           onClick={() => onImageClick(item, idx)}
           aria-label={`Open ${item.title} in lightbox`}
-          className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-gold-subtle bg-bg-secondary text-left shadow-[var(--shadow-card)] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary cursor-pointer"
+          className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-gold-subtle bg-bg-secondary text-left shadow-(--shadow-card) focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary cursor-pointer"
         >
           <div
-            className={`w-full overflow-hidden ${item.aspect || "aspect-[4/3]"}`}
+            className={`w-full overflow-hidden ${item.aspect || "aspect-4/3"}`}
           >
             <img
               src={item.src}
@@ -91,7 +91,7 @@ export function GalleryGrid({ images, onImageClick, variant = "preview" }) {
 
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-65 transition-opacity duration-300 group-hover:opacity-95"
+            className="absolute inset-0 bg-linear-to-t from-black/80 via-black/15 to-transparent opacity-65 transition-opacity duration-300 group-hover:opacity-95"
           />
 
           <span className="absolute top-3.5 right-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-primary/40 bg-black/50 text-gold-champagne opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">

@@ -75,7 +75,7 @@ export function Contact({ preselectedEventType }) {
                     </p>
                     <AnchorLink
                       href={`mailto:${BRAND_INFO.email}`}
-                      className="mt-0.5 block text-sm sm:text-base font-medium text-[var(--text-primary)] hover:text-accent transition-colors"
+                      className="mt-0.5 block text-sm sm:text-base font-medium text-primary hover:text-accent transition-colors"
                     >
                       {BRAND_INFO.email}
                     </AnchorLink>
@@ -92,7 +92,7 @@ export function Contact({ preselectedEventType }) {
                     </p>
                     <AnchorLink
                       href={`tel:${BRAND_INFO.phone.replace(/\s+/g, "")}`}
-                      className="mt-0.5 block text-sm sm:text-base font-medium text-[var(--text-primary)] hover:text-accent transition-colors"
+                      className="mt-0.5 block text-sm sm:text-base font-medium text-primary hover:text-accent transition-colors"
                     >
                       {BRAND_INFO.phone}
                     </AnchorLink>
@@ -107,7 +107,7 @@ export function Contact({ preselectedEventType }) {
                     <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
                       Atelier Address
                     </p>
-                    <p className="mt-0.5 text-sm leading-relaxed text-[var(--text-primary)]">
+                    <p className="mt-0.5 text-sm leading-relaxed text-primary">
                       {BRAND_INFO.address}
                     </p>
                   </div>
@@ -121,7 +121,7 @@ export function Contact({ preselectedEventType }) {
                     <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
                       Consultation Hours
                     </p>
-                    <p className="mt-0.5 text-sm text-[var(--text-primary)]">
+                    <p className="mt-0.5 text-sm text-primary">
                       {BRAND_INFO.hours}
                     </p>
                   </div>
@@ -138,7 +138,9 @@ export function Contact({ preselectedEventType }) {
                       target="_blank"
                       rel="noreferrer"
                       aria-label="Kalinga Events on Instagram"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-subtle text-[var(--text-primary)] hover:border-gold-strong hover:text-accent transition-colors"
+                      variant="icon"
+                      size="icon"
+                      className="border border-gold-subtle text-primary hover:border-gold-strong hover:text-accent"
                     >
                       <Instagram className="h-4 w-4" />
                     </AnchorLink>
@@ -147,7 +149,9 @@ export function Contact({ preselectedEventType }) {
                       target="_blank"
                       rel="noreferrer"
                       aria-label="Kalinga Events on Facebook"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-subtle text-[var(--text-primary)] hover:border-gold-strong hover:text-accent transition-colors"
+                      variant="icon"
+                      size="icon"
+                      className="border border-gold-subtle text-primary hover:border-gold-strong hover:text-accent"
                     >
                       <Facebook className="h-4 w-4" />
                     </AnchorLink>
@@ -156,7 +160,7 @@ export function Contact({ preselectedEventType }) {
                       target="_blank"
                       rel="noreferrer"
                       aria-label="Kalinga Events on Pinterest"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-subtle text-[var(--text-primary)] hover:border-gold-strong hover:text-accent transition-colors"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-subtle text-primary hover:border-gold-strong hover:text-accent transition-colors"
                     >
                       <Bookmark className="h-4 w-4" />
                     </a> */}

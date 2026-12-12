@@ -51,7 +51,9 @@ export function Footer({ onNavigate, onSelectService }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-subtle text-[var(--text-primary)] hover:border-gold-strong hover:text-accent transition-colors"
+                variant="icon"
+                size="icon"
+                className="border border-gold-subtle text-primary hover:border-gold-strong hover:text-accent"
               >
                 <Instagram className="h-4 w-4" />
               </AnchorLink>
@@ -60,7 +62,9 @@ export function Footer({ onNavigate, onSelectService }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-subtle text-[var(--text-primary)] hover:border-gold-strong hover:text-accent transition-colors"
+                variant="icon"
+                size="icon"
+                className="border border-gold-subtle text-primary hover:border-gold-strong hover:text-accent"
               >
                 <Facebook className="h-4 w-4" />
               </AnchorLink>
@@ -69,7 +73,7 @@ export function Footer({ onNavigate, onSelectService }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Pinterest"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-subtle text-[var(--text-primary)] hover:border-gold-strong hover:text-accent transition-colors"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-subtle text-primary hover:border-gold-strong hover:text-accent transition-colors"
               >
                 <Bookmark className="h-4 w-4" />
               </a> */}
@@ -90,6 +94,7 @@ export function Footer({ onNavigate, onSelectService }) {
                       e.preventDefault();
                       onNavigate(link.id);
                     }}
+                    variant="ghost"
                     className="text-sm text-muted hover:text-accent transition-colors"
                   >
                     {link.label}
