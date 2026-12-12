@@ -52,7 +52,7 @@ export function About({ onNavigate }) {
                   </p>
                 </div>
                 <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-primary">
-                  Est. 2012
+                  Est. 1984
                 </span>
               </div>
             </div>

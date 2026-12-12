@@ -1,26 +1,19 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
+import emailjs from "@emailjs/browser";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { SiWhatsapp } from "@icons-pack/react-simple-icons";
 import { AnchorLink } from "../ui/AnchorLink";
 import { Button } from "../ui/Button";
 import { InputField } from "../ui/InputField";
 
-const EVENT_TYPE_OPTIONS = [
-  "Wedding Planning",
-  "Corporate Events",
-  "Private Celebrations",
-  "Event Design & Decoration",
-  "Catering & Hospitality",
-  "Destination Events",
-];
+const PUBLIC_KEY = "X0_Mknuki5LiQDYZT";
+const SERVICE_ID = "service_t1wlhtj";
+const CONTACT_TEMPLATE_ID = "template_oruy1ir";
+const AUTO_REPLY_TEMPLATE_ID = "template_yvxgezo";
 
 const INITIAL_FORM = {
   fullName: "",
   email: "",
-  phone: "",
-  eventType: "Wedding Planning",
-  eventDate: "",
-  guestCount: "",
   message: "",
 };
 
@@ -38,26 +31,6 @@ function validateForm(values) {
     errors.email = "Please enter a valid email address.";
   }
 
-  const digits = values.phone.replace(/\D/g, "");
-  if (!values.phone.trim()) {
-    errors.phone = "Phone number is required.";
-  } else if (digits.length < 10 || digits.length > 15) {
-    errors.phone = "Please enter a valid 10–15 digit phone number.";
-  }
-
-  if (!values.eventType) {
-    errors.eventType = "Please select an event type.";
-  }
-
-  if (!values.eventDate) {
-    errors.eventDate = "Please select your preferred event date.";
-  }
-
-  const guests = Number(values.guestCount);
-  if (!values.guestCount || Number.isNaN(guests) || guests < 10) {
-    errors.guestCount = "Please enter expected guests (minimum 10).";
-  }
-
   if (!values.message.trim() || values.message.trim().length < 12) {
     errors.message =
       "Please share a few details about your celebration (at least 12 characters).";
@@ -66,20 +39,11 @@ function validateForm(values) {
   return errors;
 }
 
-export function ContactForm({ preselectedEventType = "" }) {
+export function ContactForm() {
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // 'idle' | 'submitting' | 'success' | 'error'
   const [statusMessage, setStatusMessage] = useState("");
-
-  useEffect(() => {
-    if (
-      preselectedEventType &&
-      EVENT_TYPE_OPTIONS.includes(preselectedEventType)
-    ) {
-      setFormData((prev) => ({ ...prev, eventType: preselectedEventType }));
-    }
-  }, [preselectedEventType]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -99,6 +63,8 @@ export function ContactForm({ preselectedEventType = "" }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const formElement = e.currentTarget;
+    console.log("formElement: ", formElement);
     const validationErrors = validateForm(formData);
 
     if (Object.keys(validationErrors).length > 0) {
@@ -115,26 +81,31 @@ export function ContactForm({ preselectedEventType = "" }) {
 
     try {
       // Backend-integration-ready async dispatch placeholder
-      await new Promise((resolve) => window.setTimeout(resolve, 1100));
+      await emailjs.sendForm(SERVICE_ID, CONTACT_TEMPLATE_ID, formElement, {
+        publicKey: PUBLIC_KEY,
+      });
+
+      // Send auto-reply to requester
+      await emailjs.sendForm(SERVICE_ID, AUTO_REPLY_TEMPLATE_ID, formElement, {
+        publicKey: PUBLIC_KEY,
+      });
 
       setStatus("success");
       setStatusMessage(
-        `Thank you, ${formData.fullName.trim()}. Our senior event concierge has received your inquiry for ${formData.eventType} and will reach out within 24 hours.`,
+        `Thank you, ${formData.fullName.trim()}. Our senior event concierge has received your inquiry and will reach out within 24 hours.`,
       );
       setFormData((prev) => ({
         ...INITIAL_FORM,
-        eventType: prev.eventType,
       }));
       setErrors({});
-    } catch {
+    } catch (error) {
+      console.log("Error sending email:", error);
       setStatus("error");
       setStatusMessage(
-        "We encountered a temporary issue submitting your inquiry. Please email concierge@kalingaevents.in directly.",
+        "We encountered a temporary issue submitting your inquiry. Please email kalingakepm@gmail.com directly.",
       );
     }
   };
-
-  const todayIso = new Date().toISOString().split("T")[0];
 
   return (
     <div className="surface-card rounded-2xl p-6 sm:p-8 lg:p-10 space-y-5">
@@ -219,118 +190,6 @@ export function ContactForm({ preselectedEventType = "" }) {
           </div>
         </div>
 
-        {/* Phone & Event Type */}
-        {/* <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label
-            htmlFor="phone"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-primary"
-          >
-            Phone Number <span className="text-accent">*</span>
-          </label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            required
-            value={formData.phone}
-            onChange={handleChange}
-            placeholder="+91 98204 71680"
-            aria-invalid={Boolean(errors.phone)}
-            className={`${inputBaseClass} ${
-              errors.phone ? 'border-rose-500/80' : 'border-gold-subtle'
-            }`}
-          />
-          {errors.phone && (
-            <p className="mt-1 text-xs text-rose-500">{errors.phone}</p>
-          )}
-        </div>
-
-        <div>
-          <label
-            htmlFor="eventType"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-primary"
-          >
-            Event Type <span className="text-accent">*</span>
-          </label>
-          <select
-            id="eventType"
-            name="eventType"
-            required
-            value={formData.eventType}
-            onChange={handleChange}
-            aria-invalid={Boolean(errors.eventType)}
-            className={`${inputBaseClass} ${
-              errors.eventType ? 'border-rose-500/80' : 'border-gold-subtle'
-            }`}
-          >
-            {EVENT_TYPE_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-          {errors.eventType && (
-            <p className="mt-1 text-xs text-rose-500">{errors.eventType}</p>
-          )}
-        </div>
-      </div> */}
-
-        {/* Event Date & Expected Number of Guests */}
-        {/* <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label
-            htmlFor="eventDate"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-primary"
-          >
-            Event Date <span className="text-accent">*</span>
-          </label>
-          <input
-            id="eventDate"
-            name="eventDate"
-            type="date"
-            min={todayIso}
-            required
-            value={formData.eventDate}
-            onChange={handleChange}
-            aria-invalid={Boolean(errors.eventDate)}
-            className={`${inputBaseClass} ${
-              errors.eventDate ? 'border-rose-500/80' : 'border-gold-subtle'
-            }`}
-          />
-          {errors.eventDate && (
-            <p className="mt-1 text-xs text-rose-500">{errors.eventDate}</p>
-          )}
-        </div>
-
-        <div>
-          <label
-            htmlFor="guestCount"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-primary"
-          >
-            Expected Guests <span className="text-accent">*</span>
-          </label>
-          <input
-            id="guestCount"
-            name="guestCount"
-            type="number"
-            min="10"
-            max="10000"
-            required
-            value={formData.guestCount}
-            onChange={handleChange}
-            placeholder="e.g. 250"
-            aria-invalid={Boolean(errors.guestCount)}
-            className={`${inputBaseClass} ${
-              errors.guestCount ? 'border-rose-500/80' : 'border-gold-subtle'
-            }`}
-          />
-          {errors.guestCount && (
-            <p className="mt-1 text-xs text-rose-500">{errors.guestCount}</p>
-          )}
-        </div>
-      </div> */}
-
         {/* Message */}
         <div>
           <label
@@ -347,7 +206,7 @@ export function ContactForm({ preselectedEventType = "" }) {
             required
             value={formData.message}
             onChange={handleChange}
-            placeholder="Tell us about your preferred destination, aesthetic vision, rituals, or catering preferences..."
+            placeholder="Tell us about your aesthetic vision, rituals, or catering preferences..."
             aria-invalid={Boolean(errors.message)}
             className={`resize-y ${errors.message ? "border-rose-500/80" : ""}`}
           />

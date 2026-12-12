@@ -16,7 +16,6 @@ export default function App() {
   const { theme, toggleTheme } = useTheme();
   const sectionIds = useMemo(() => NAV_LINKS.map((item) => item.id), []);
   const { isScrolled, activeSection } = useScrollPosition(sectionIds);
-  const [selectedEventType, setSelectedEventType] = useState("");
 
   const handleNavigate = useCallback((sectionId) => {
     const el = document.getElementById(sectionId);
@@ -26,14 +25,12 @@ export default function App() {
 
   const handleSelectService = useCallback(
     (serviceTitle) => {
-      setSelectedEventType(serviceTitle);
       handleNavigate("contact");
     },
     [handleNavigate],
   );
 
   const handleRequestCustomMenu = useCallback(() => {
-    setSelectedEventType("Catering & Hospitality");
     handleNavigate("contact");
   }, [handleNavigate]);
 
@@ -60,7 +57,7 @@ export default function App() {
         <Services onSelectService={handleSelectService} />
         <CateringMenu onRequestCustomMenu={handleRequestCustomMenu} />
         <Gallery />
-        <Contact preselectedEventType={selectedEventType} />
+        <Contact />
       </main>
 
       <Footer

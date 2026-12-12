@@ -15,7 +15,7 @@ import { SectionHeading } from "../components/SectionHeading";
 import { ContactForm } from "../components/contact/ContactForm";
 import { AnchorLink } from "../components/ui/AnchorLink";
 
-export function Contact({ preselectedEventType }) {
+export function Contact() {
   const { ref, isVisible } = useInView({ threshold: 0.08 });
 
   return (
@@ -40,7 +40,7 @@ export function Contact({ preselectedEventType }) {
           {/* Left: Concierge Info + Complementary Photography */}
           <div className="lg:col-span-5 space-y-6">
             <div className="surface-card overflow-hidden rounded-2xl">
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--bg-secondary)]">
+              <div className="relative aspect-video w-full overflow-hidden bg-bg-secondary">
                 <img
                   src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=80"
                   alt="Luxury celebration table curated with florals and ambient candlelight"
@@ -52,7 +52,7 @@ export function Contact({ preselectedEventType }) {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
+                  className="absolute inset-0 bg-linear-to-t from-black/75 via-black/20 to-transparent"
                 />
                 <div className="absolute bottom-4 left-5 right-5">
                   <p className="font-samarkan text-lg text-gold-champagne">
@@ -64,7 +64,7 @@ export function Contact({ preselectedEventType }) {
                 </div>
               </div>
 
-              <div className="p-6 sm:p-7 space-y-5 divide-y divide-[var(--border-gold)]">
+              <div className="p-6 sm:p-7 space-y-5 divide-y divide-gold-subtle">
                 <div className="flex items-start gap-4">
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold-subtle bg-gold-primary/10 text-accent">
                     <Mail className="h-4 w-4" />
@@ -172,7 +172,7 @@ export function Contact({ preselectedEventType }) {
 
           {/* Right: Interactive Inquiry Form */}
           <div className="lg:col-span-7">
-            <ContactForm preselectedEventType={preselectedEventType} />
+            <ContactForm />
           </div>
         </div>
       </div>

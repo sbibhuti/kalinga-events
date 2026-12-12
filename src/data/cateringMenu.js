@@ -1,223 +1,265 @@
 export const CATERING_CATEGORIES = [
   {
-    id: 'welcome-drinks',
-    label: 'Welcome Drinks',
-    subtitle: 'Refreshing botanical elixirs & royal reception coolers',
+    id: "welcome-drinks",
+    label: "Welcome Drinks",
+    subtitle: "Refreshing botanical elixirs & royal reception coolers",
     featuredImage:
-      'https://images.unsplash.com/photo-1746785011420-504d56709419?auto=format&fit=crop&w=900&q=80',
-    featuredAlt: 'Artisanal welcome drinks garnished with botanical herbs in crystal glassware',
+      "https://images.unsplash.com/photo-1746785011420-504d56709419?auto=format&fit=crop&w=900&q=80",
+    featuredAlt:
+      "Artisanal welcome drinks garnished with botanical herbs in crystal glassware",
     items: [
       {
-        id: 'wd-1',
-        name: 'Kesar Badam Thandai Elixir',
+        id: "wd-1",
+        name: "Pudina-Nimbu Classic Mojito",
         description:
-          'Slow-infused Kashmir saffron, blanched Mamra almonds, green cardamom, and rose petals served chilled in hand-hammered brass flutes.',
+          "Fresh mint and zesty lime muddled together with sparkling refreshment, creating a vibrant and invigorating welcome drink.",
         isVeg: true,
-        tag: 'Signature',
+        tag: "Signature",
         image:
-          'https://images.unsplash.com/photo-1746785011420-504d56709419?auto=format&fit=crop&w=600&q=80',
+          "https://images.unsplash.com/photo-1746785011420-504d56709419?auto=format&fit=crop&w=600&q=80",
       },
       {
-        id: 'wd-2',
-        name: 'Kokum & Gondhoraj Spritz',
+        id: "wd-2",
+        name: "Kesar-Badam Shahi Ksheer",
         description:
-          'Sun-dried Konkan kokum reduction balanced with fragrant Bengal lime zest, sparkling mineral water, and edible gold leaf.',
+          "A rich, creamy almond milk preparation infused with fragrant saffron and delicate aromatic notes",
         isVeg: true,
-        tag: 'Zero Proof',
+        tag: "Zero Proof",
         image:
-          'https://images.unsplash.com/photo-1742974341582-3a83770ead5d?auto=format&fit=crop&w=600&q=80',
+          "https://images.unsplash.com/photo-1742974341582-3a83770ead5d?auto=format&fit=crop&w=600&q=80",
       },
       {
-        id: 'wd-3',
-        name: 'Smoked Aam Panna Cooler',
+        id: "wd-3",
+        name: "Odisha-Style Amba Pana",
         description:
-          'Char-roasted raw green mango nectar with black salt, toasted cumin mist, and crushed garden mint leaves.',
+          "A traditional raw mango cooler blended with roasted cumin, black salt and aromatic Indian spices.",
         isVeg: true,
-        tag: 'Seasonal',
+        tag: "Seasonal",
       },
       {
-        id: 'wd-4',
-        name: 'Kashmiri Kahwa Champagne Coupe',
+        id: "wd-4",
+        name: "Bhuna Jeera Masala Chaas",
         description:
-          'Delicate green tea and cinnamon infusion chilled over crushed ice with sparkling grape juice and slivered pistachios.',
+          "Cooling buttermilk delicately seasoned with roasted cumin, fresh coriander and traditional spices.",
+        isVeg: true,
+      },
+      {
+        id: "wd-5",
+        name: "Adrak-Elaichi Sugandhi Chai",
+        description:
+          "Freshly brewed Indian tea infused with warming ginger, crushed cardamom and aromatic spices.",
         isVeg: true,
       },
     ],
   },
   {
-    id: 'starters',
-    label: 'Starters',
-    subtitle: 'Hand-passed hors d’oeuvres & live sigri delicacies',
+    id: "starters",
+    label: "Starters",
+    subtitle: "Hand-passed hors d’oeuvres & live sigri delicacies",
     featuredImage:
-      'https://images.unsplash.com/photo-1773314863076-835e0bdbe3ea?auto=format&fit=crop&w=900&q=80',
-    featuredAlt: 'Curated banquet appetizer spread arranged with fine-dining presentation',
+      "https://images.unsplash.com/photo-1773314863076-835e0bdbe3ea?auto=format&fit=crop&w=900&q=80",
+    featuredAlt:
+      "Curated banquet appetizer spread arranged with fine-dining presentation",
     items: [
       {
-        id: 'st-1',
-        name: 'Truffle & Wild Mushroom Galouti',
+        id: "st-1",
+        name: "Tandoori Paneer Malai Tikka",
         description:
-          'Melt-in-mouth smoked porcini and lentil medallions served atop crisp saffron-infused ulte tawe ka paratha with mint emulsion.',
+          "Soft cottage cheese morsels marinated in velvety cream, hung yoghurt and delicate spices, grilled to perfection.",
         isVeg: true,
-        tag: 'Chef’s Choice',
+        tag: "Chef’s Choice",
         image:
-          'https://images.unsplash.com/photo-1773314863076-835e0bdbe3ea?auto=format&fit=crop&w=600&q=80',
+          "https://images.unsplash.com/photo-1773314863076-835e0bdbe3ea?auto=format&fit=crop&w=600&q=80",
       },
       {
-        id: 'st-2',
-        name: 'Charcoal-Grilled Malai Paneer Tikka',
+        id: "st-2",
+        name: "Harabhara Shakahari Kebab",
         description:
-          'Artisanal cottage cheese marinated in hung curd, white pepper, and mace, finished over glowing tamarind embers.',
+          "A wholesome medley of garden greens, spinach and fresh vegetables, delicately spiced and grilled to a golden finish.",
         isVeg: true,
         image:
-          'https://images.unsplash.com/photo-1605194000384-439c3ced8d15?auto=format&fit=crop&w=600&q=80',
+          "https://images.unsplash.com/photo-1605194000384-439c3ced8d15?auto=format&fit=crop&w=600&q=80",
       },
       {
-        id: 'st-3',
-        name: 'Konkan Spiced Tiger Prawns',
+        id: "st-3",
+        name: "Bali-Style Samudri Jhinga",
         description:
-          'Pan-seared jumbo prawns glazed with Tellicherry black pepper, roasted curry leaves, and cold-pressed coconut reduction.',
+          "Juicy prawns prepared with distinctive Balinese flavours, aromatic spices and a delicate coastal touch.",
         isVeg: false,
-        tag: 'Coastal Reserve',
+        tag: "Coastal Reserve",
       },
       {
-        id: 'st-4',
-        name: 'Awadhi Murgh Seekh Canapés',
+        id: "st-4",
+        name: "Murgh Malai Reshmi Kebabs",
         description:
-          'Hand-minced chicken skewers infused with nutmeg, saffron, and charred shallots, paired with pomegranate raita foam.',
+          "Succulent chicken morsels marinated in fresh cream, cheese and mild spices, char-grilled for a tender, melt-in-the-mouth finish.",
         isVeg: false,
       },
-    ],
-  },
-  {
-    id: 'main-course',
-    label: 'Main Course',
-    subtitle: 'Royal heritage curries, slow-cooked biryanis & heirloom breads',
-    featuredImage:
-      'https://images.unsplash.com/photo-1773419808002-bab9e1f840a0?auto=format&fit=crop&w=900&q=80',
-    featuredAlt: 'Royal Indian main course spread featuring artisanal breads, aromatic rice, and slow-simmered curries',
-    items: [
       {
-        id: 'mc-1',
-        name: '24-Hour Slow-Simmered Dal Kalinga',
+        id: "st-5",
+        name: "Madhu-Chilli Garlic Fish",
         description:
-          'Black urad lentils simmered overnight over charcoal embers with heirloom tomato puree, churned white butter, and kasuri methi.',
-        isVeg: true,
-        tag: 'House Heritage',
-        image:
-          'https://images.unsplash.com/photo-1773419808002-bab9e1f840a0?auto=format&fit=crop&w=600&q=80',
-      },
-      {
-        id: 'mc-2',
-        name: 'Subz Zafrani Dum Biryani',
-        description:
-          'Aged Dehraduni basmati layered with heirloom vegetables, crispy birista, kewra water, and saffron threads sealed in earthen handis.',
-        isVeg: true,
-        image:
-          'https://images.unsplash.com/photo-1789990653700-231660c2fb62?auto=format&fit=crop&w=600&q=80',
-      },
-      {
-        id: 'mc-3',
-        name: 'Nalli Nihari & Truffle Sheermal',
-        description:
-          'Slow-braised lamb shanks in a velvety potli-spice jus, served alongside warm saffron-brushed flatbread.',
-        isVeg: false,
-        tag: 'Royal Feast',
-      },
-      {
-        id: 'mc-4',
-        name: 'Malabar Moilee & Artisanal Appam',
-        description:
-          'Delicate sea bass poached in ginger, curry leaf, and first-press coconut milk, accompanied by lacy fermented rice hoppers.',
+          "Crispy fish tossed in a luscious honey, chilli and garlic glaze, balancing delicate sweetness with a fiery finish.",
         isVeg: false,
       },
     ],
   },
   {
-    id: 'desserts',
-    label: 'Desserts',
-    subtitle: 'Gold-leafed mithai ateliers & contemporary patisserie',
+    id: "main-course",
+    label: "Main Course",
+    subtitle: "Royal heritage curries, slow-cooked biryanis & heirloom breads",
     featuredImage:
-      'https://images.unsplash.com/photo-1577998474517-7eeeed4e448a?auto=format&fit=crop&w=900&q=80',
-    featuredAlt: 'Decadent plated gourmet dessert crafted for luxury wedding banquets',
+      "https://images.unsplash.com/photo-1773419808002-bab9e1f840a0?auto=format&fit=crop&w=900&q=80",
+    featuredAlt:
+      "Royal Indian main course spread featuring artisanal breads, aromatic rice, and slow-simmered curries",
     items: [
       {
-        id: 'ds-1',
-        name: 'Saffron Chenna Poda Mille-Feuille',
+        id: "mc-1",
+        name: "Dhungar Dal Makhani",
         description:
-          'An ode to Odisha’s iconic caramelized cottage-cheese confection, layered with pistachio praline and saffron rabri Chantilly.',
+          "Black lentils slow-cooked with butter, cream and aromatic spices, finished with a delicate smoky essence.",
         isVeg: true,
-        tag: 'Signature',
+        tag: "House Heritage",
         image:
-          'https://images.unsplash.com/photo-1577998474517-7eeeed4e448a?auto=format&fit=crop&w=600&q=80',
+          "https://images.unsplash.com/photo-1773419808002-bab9e1f840a0?auto=format&fit=crop&w=600&q=80",
       },
       {
-        id: 'ds-2',
-        name: 'Warm Rose & Cardamom Gulab Jamun Tart',
+        id: "mc-2",
+        name: "Subz Kundan Korma",
         description:
-          'Khoya-stuffed rose dumplings resting in delicate almond sablé with 24-karat edible gold vark and Madagascar vanilla bean gelato.',
+          "An exquisite medley of seasonal vegetables simmered in a rich, velvety gravy with cashew, cream and fragrant spices.",
         isVeg: true,
         image:
-          'https://images.unsplash.com/photo-1625649611137-df49dc542f6a?auto=format&fit=crop&w=600&q=80',
+          "https://images.unsplash.com/photo-1789990653700-231660c2fb62?auto=format&fit=crop&w=600&q=80",
       },
       {
-        id: 'ds-3',
-        name: 'Shahi Tukda Crème Brûlée',
+        id: "mc-3",
+        name: "Gosht Nalli Nihari",
         description:
-          'Saffron-soaked brioche beneath a torched jaggery caramel crust, finished with candied figs and Iranian pistachios.',
-        isVeg: true,
+          "Tender mutton shanks slow-braised in a deeply aromatic traditional gravy infused with an exquisite blend of royal spices.",
+        isVeg: false,
+        tag: "Royal Feast",
       },
       {
-        id: 'ds-4',
-        name: 'Single-Origin Dark Chocolate & Paan Entremet',
+        id: "mc-4",
+        name: "Samudri Malai Prawn Masala",
         description:
-          '70% Idukki cacao mousse layered with roasted betel leaf ganache, fennel crumble, and silver leaf garnish.',
-        isVeg: true,
-        tag: 'Modern Classic',
+          "Succulent prawns simmered in a luscious creamy masala gravy, enriched with aromatic spices and delicate flavours.",
+        isVeg: false,
+      },
+      {
+        id: "mc-5",
+        name: "Kadhai Bhuna Murgh Masala",
+        description:
+          "Tender chicken slow-roasted in a robust blend of caramelised onions, tomatoes and traditional Indian spices.",
+        isVeg: false,
       },
     ],
   },
   {
-    id: 'beverages',
-    label: 'Beverages',
-    subtitle: 'Single-estate teas, specialty brews & bespoke cellar pairings',
+    id: "breads",
+    label: "Breads & Rice",
+    subtitle: "Artisan flatbreads, heritage rotis & fragrant biryanis",
     featuredImage:
-      'https://images.unsplash.com/photo-1742974341582-3a83770ead5d?auto=format&fit=crop&w=900&q=80',
-    featuredAlt: 'Bespoke handcrafted bar beverages prepared by master mixologists',
+      "https://images.unsplash.com/photo-1742974341582-3a83770ead5d?auto=format&fit=crop&w=900&q=80",
+    featuredAlt:
+      "Assorted Indian breads and aromatic rice dishes arranged for a luxury wedding banquet",
     items: [
       {
-        id: 'bv-1',
-        name: 'Darjeeling First Flush & Rosebud Service',
+        id: "br-1",
+        name: "Sugandhi Masala Anna",
         description:
-          'Hand-rolled Makaibari estate leaves brewed tableside in porcelain pots with sun-dried damask rosebuds.',
+          "Fragrant rice delicately infused with aromatic herbs and carefully selected Indian spices.",
         isVeg: true,
-        tag: 'Artisanal Tea',
+        tag: "Artisanal Rice",
         image:
-          'https://images.unsplash.com/photo-1742974341582-3a83770ead5d?auto=format&fit=crop&w=600&q=80',
+          "https://images.unsplash.com/photo-1742974341582-3a83770ead5d?auto=format&fit=crop&w=600&q=80",
       },
       {
-        id: 'bv-2',
-        name: 'Coorg Estate Chikmagalur Filter Kaapi',
+        id: "br-2",
+        name: "Subz Zafrani Dum Biryani",
         description:
-          'Single-origin shade-grown Arabica decoction frothed with velvety A2 milk and served in traditional davara tumblers.',
+          "Aromatic basmati rice layered with fragrant saffron, seasonal vegetables and traditional spices, slow-cooked in the dum style.",
         isVeg: true,
+        tag: "Heritage Biryani",
       },
       {
-        id: 'bv-3',
-        name: 'Smoked Cinnamon & Blood Orange Old Fashioned',
+        id: "br-3",
+        name: "Reshmi Rumali Roti Old Fashioned",
         description:
-          'Bespoke zero-proof or aged spirit blend infused with Ceylon cinnamon smoke, burnt orange peel, and clove bitters.',
+          "Delicately hand-stretched, paper-thin Indian flatbread, soft and light with a traditional preparation.",
         isVeg: true,
-        tag: 'Bar Curation',
+        tag: "Chef's Choice",
         image:
-          'https://images.unsplash.com/photo-1746785011420-504d56709419?auto=format&fit=crop&w=600&q=80',
+          "https://images.unsplash.com/photo-1746785011420-504d56709419?auto=format&fit=crop&w=600&q=80",
       },
       {
-        id: 'bv-4',
-        name: 'Cardamom & Saffron Masala Chai Atelier',
+        id: "br-4",
+        name: "Masala Kulcha-e-Khas",
         description:
-          'Assam CTC brewed slow with crushed green cardamom, fresh ginger root, and saffron strands in earthen kulhads.',
+          "Soft, leavened Indian bread infused with aromatic spices, traditionally baked to a golden finish.",
+        isVeg: true,
+      },
+      {
+        id: "br-5",
+        name: "Traditional Radhaballabhi Puri",
+        description:
+          "A classic Bengali delicacy featuring golden-fried, soft bread filled with a delicately spiced lentil preparation.",
         isVeg: true,
       },
     ],
   },
-]
+  {
+    id: "desserts",
+    label: "Desserts",
+    subtitle: "Gold-leafed mithai ateliers & contemporary patisserie",
+    featuredImage:
+      "https://images.unsplash.com/photo-1577998474517-7eeeed4e448a?auto=format&fit=crop&w=900&q=80",
+    featuredAlt:
+      "Decadent plated gourmet dessert crafted for luxury wedding banquets",
+    items: [
+      {
+        id: "ds-1",
+        name: "Odisha's Traditional Chenna Poda",
+        description:
+          "The iconic Odia delicacy of fresh cottage cheese, slow-baked to a caramelised perfection with a delicate hint of cardamom.",
+        isVeg: true,
+        tag: "Signature",
+        image:
+          "https://images.unsplash.com/photo-1577998474517-7eeeed4e448a?auto=format&fit=crop&w=600&q=80",
+      },
+      {
+        id: "ds-2",
+        name: "Warm Kesar Baked Rasagolla",
+        description:
+          "Soft, syrup-soaked cottage cheese dumplings with a delicate baked finish and fragrant saffron notes.",
+        isVeg: true,
+        image:
+          "https://images.unsplash.com/photo-1625649611137-df49dc542f6a?auto=format&fit=crop&w=600&q=80",
+      },
+      {
+        id: "ds-3",
+        name: "Swarna Moong Dal Halwa",
+        description:
+          "A rich, slow-roasted lentil delicacy prepared with pure ghee, aromatic cardamom and a generous garnish of dry fruits.",
+        isVeg: true,
+      },
+      {
+        id: "ds-4",
+        name: "Ksheera Kesar Payasam",
+        description:
+          "A traditional milk-based dessert simmered to creamy perfection with fragrant cardamom, saffron and delicate sweetness.",
+        isVeg: true,
+        tag: "Original",
+      },
+      {
+        id: "ds-4",
+        name: "Dark Chocolate Madhura Brownie",
+        description:
+          "A decadent chocolate creation with a rich, fudgy centre and an indulgent cocoa finish.",
+        isVeg: true,
+        tag: "Modern Classic",
+      },
+    ],
+  },
+];
