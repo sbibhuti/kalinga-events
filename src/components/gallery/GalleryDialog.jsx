@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { X } from 'lucide-react'
-import { GALLERY_FILTERS, GALLERY_IMAGES } from '../data/galleryImages'
-import { GalleryFilters } from './GalleryFilters'
-import { GalleryGrid } from './GalleryGrid'
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { X } from "lucide-react";
+import { GALLERY_FILTERS, GALLERY_IMAGES } from "../../data/galleryImages";
+import { GalleryFilters } from "./GalleryFilters";
+import { GalleryGrid } from "./GalleryGrid";
+import { Button } from "../ui/Button";
 
 export function GalleryDialog({
   isOpen,
@@ -11,59 +12,61 @@ export function GalleryDialog({
   isLightboxOpen,
   triggerRef,
 }) {
-  const [activeFilter, setActiveFilter] = useState('All')
-  const closeButtonRef = useRef(null)
-  const savedScrollRef = useRef(0)
+  const [activeFilter, setActiveFilter] = useState("All");
+  const closeButtonRef = useRef(null);
+  const savedScrollRef = useRef(0);
 
   const filterCounts = useMemo(() => {
-    const counts = { All: GALLERY_IMAGES.length }
+    const counts = { All: GALLERY_IMAGES.length };
     for (const cat of GALLERY_FILTERS) {
-      if (cat !== 'All') {
-        counts[cat] = GALLERY_IMAGES.filter((img) => img.category === cat).length
+      if (cat !== "All") {
+        counts[cat] = GALLERY_IMAGES.filter(
+          (img) => img.category === cat,
+        ).length;
       }
     }
-    return counts
-  }, [])
+    return counts;
+  }, []);
 
   const filteredImages = useMemo(() => {
-    if (activeFilter === 'All') return GALLERY_IMAGES
-    return GALLERY_IMAGES.filter((img) => img.category === activeFilter)
-  }, [activeFilter])
+    if (activeFilter === "All") return GALLERY_IMAGES;
+    return GALLERY_IMAGES.filter((img) => img.category === activeFilter);
+  }, [activeFilter]);
 
   // Lock background scrolling and manage focus on open/close
   useEffect(() => {
-    if (!isOpen) return
+    if (!isOpen) return;
 
-    savedScrollRef.current = window.scrollY || window.pageYOffset
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    savedScrollRef.current = window.scrollY || window.pageYOffset;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
     // Focus the close button for keyboard accessibility
     const focusTimer = window.setTimeout(() => {
-      closeButtonRef.current?.focus()
-    }, 40)
+      closeButtonRef.current?.focus();
+    }, 40);
 
     return () => {
-      window.clearTimeout(focusTimer)
-      document.body.style.overflow = prevOverflow
-      window.scrollTo({ top: savedScrollRef.current, behavior: 'instant' })
-      triggerRef?.current?.focus({ preventScroll: true })
-    }
-  }, [isOpen, triggerRef])
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = prevOverflow;
+      window.scrollTo({ top: savedScrollRef.current, behavior: "instant" });
+      triggerRef?.current?.focus({ preventScroll: true });
+    };
+  }, [isOpen, triggerRef]);
 
   // Escape closes the dialog only if lightbox is not currently open on top
   useEffect(() => {
-    if (!isOpen) return
+    if (!isOpen) return;
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && !isLightboxOpen) {
-        onClose()
+      if (e.key === "Escape" && !isLightboxOpen) {
+        onClose();
       }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, isLightboxOpen, onClose])
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, isLightboxOpen, onClose]);
 
-  if (!isOpen) return null
+  if (!isOpen) return null;
 
   return (
     <div
@@ -85,7 +88,7 @@ export function GalleryDialog({
             </span>
           </div>
 
-          <button
+          <Button
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
@@ -94,7 +97,7 @@ export function GalleryDialog({
           >
             <span>Close</span>
             <X className="h-4 w-4" />
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -113,7 +116,9 @@ export function GalleryDialog({
               Our Moments, Our Stories
             </h2>
             <p className="mt-3 text-sm sm:text-base text-muted">
-              Explore our complete archive across royal weddings, corporate summits, bespoke floral installations, and fine culinary presentations.
+              Explore our complete archive across royal weddings, corporate
+              summits, bespoke floral installations, and fine culinary
+              presentations.
             </p>
           </div>
 
@@ -132,11 +137,13 @@ export function GalleryDialog({
             <GalleryGrid
               images={filteredImages}
               variant="masonry"
-              onImageClick={(item, index) => onOpenLightbox(filteredImages, index)}
+              onImageClick={(item, index) =>
+                onOpenLightbox(filteredImages, index)
+              }
             />
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }

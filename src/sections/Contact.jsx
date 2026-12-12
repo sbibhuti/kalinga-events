@@ -1,4 +1,4 @@
-import React from 'react'
+import React from "react";
 import {
   Bookmark,
   Clock,
@@ -7,15 +7,16 @@ import {
   Mail,
   MapPin,
   Phone,
-} from 'lucide-react'
-import { BRAND_INFO } from '../data/navigation'
-import { FALLBACK_GALLERY_IMAGE } from '../data/galleryImages'
-import { useInView } from '../hooks/useInView'
-import { SectionHeading } from './SectionHeading'
-import { ContactForm } from './ContactForm'
+} from "lucide-react";
+import { BRAND_INFO } from "../data/navigation";
+import { FALLBACK_GALLERY_IMAGE } from "../data/galleryImages";
+import { useInView } from "../hooks/useInView";
+import { SectionHeading } from "../components/SectionHeading";
+import { ContactForm } from "../components/contact/ContactForm";
+import { AnchorLink } from "../components/ui/AnchorLink";
 
 export function Contact({ preselectedEventType }) {
-  const { ref, isVisible } = useInView({ threshold: 0.08 })
+  const { ref, isVisible } = useInView({ threshold: 0.08 });
 
   return (
     <section
@@ -24,8 +25,9 @@ export function Contact({ preselectedEventType }) {
       className="surface-main py-20 sm:py-28 border-b border-gold-subtle"
     >
       <div
-        className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 reveal-section ${isVisible ? 'is-visible' : ''
-          }`}
+        className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 reveal-section ${
+          isVisible ? "is-visible" : ""
+        }`}
       >
         <SectionHeading
           label="GET IN TOUCH"
@@ -44,7 +46,7 @@ export function Contact({ preselectedEventType }) {
                   alt="Luxury celebration table curated with florals and ambient candlelight"
                   loading="lazy"
                   onError={(e) => {
-                    e.currentTarget.src = FALLBACK_GALLERY_IMAGE
+                    e.currentTarget.src = FALLBACK_GALLERY_IMAGE;
                   }}
                   className="h-full w-full object-cover"
                 />
@@ -71,12 +73,12 @@ export function Contact({ preselectedEventType }) {
                     <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
                       Email Concierge
                     </p>
-                    <a
+                    <AnchorLink
                       href={`mailto:${BRAND_INFO.email}`}
                       className="mt-0.5 block text-sm sm:text-base font-medium text-[var(--text-primary)] hover:text-accent transition-colors"
                     >
                       {BRAND_INFO.email}
-                    </a>
+                    </AnchorLink>
                   </div>
                 </div>
 
@@ -88,12 +90,12 @@ export function Contact({ preselectedEventType }) {
                     <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
                       Direct Line
                     </p>
-                    <a
-                      href={`tel:${BRAND_INFO.phone.replace(/\s+/g, '')}`}
+                    <AnchorLink
+                      href={`tel:${BRAND_INFO.phone.replace(/\s+/g, "")}`}
                       className="mt-0.5 block text-sm sm:text-base font-medium text-[var(--text-primary)] hover:text-accent transition-colors"
                     >
                       {BRAND_INFO.phone}
-                    </a>
+                    </AnchorLink>
                   </div>
                 </div>
 
@@ -131,7 +133,7 @@ export function Contact({ preselectedEventType }) {
                     Follow Our Journal
                   </span>
                   <div className="flex items-center gap-2.5">
-                    <a
+                    <AnchorLink
                       href={BRAND_INFO.socials.instagram}
                       target="_blank"
                       rel="noreferrer"
@@ -139,8 +141,8 @@ export function Contact({ preselectedEventType }) {
                       className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-subtle text-[var(--text-primary)] hover:border-gold-strong hover:text-accent transition-colors"
                     >
                       <Instagram className="h-4 w-4" />
-                    </a>
-                    <a
+                    </AnchorLink>
+                    <AnchorLink
                       href={BRAND_INFO.socials.facebook}
                       target="_blank"
                       rel="noreferrer"
@@ -148,7 +150,7 @@ export function Contact({ preselectedEventType }) {
                       className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-subtle text-[var(--text-primary)] hover:border-gold-strong hover:text-accent transition-colors"
                     >
                       <Facebook className="h-4 w-4" />
-                    </a>
+                    </AnchorLink>
                     {/* <a
                       href={BRAND_INFO.socials.pinterest}
                       target="_blank"
@@ -171,5 +173,5 @@ export function Contact({ preselectedEventType }) {
         </div>
       </div>
     </section>
-  )
+  );
 }

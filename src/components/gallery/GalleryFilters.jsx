@@ -1,4 +1,5 @@
 import React from 'react'
+import { Chip } from '../ui/Chip'
 
 export function GalleryFilters({ filters, activeFilter, onChange, counts = {} }) {
   return (
@@ -11,7 +12,8 @@ export function GalleryFilters({ filters, activeFilter, onChange, counts = {} })
         const isActive = activeFilter === filter
         const count = counts[filter]
         return (
-          <button
+          <Chip
+            as="button"
             key={filter}
             type="button"
             role="tab"
@@ -33,7 +35,7 @@ export function GalleryFilters({ filters, activeFilter, onChange, counts = {} })
                 {count}
               </span>
             )}
-          </button>
+          </Chip>
         )
       })}
     </div>

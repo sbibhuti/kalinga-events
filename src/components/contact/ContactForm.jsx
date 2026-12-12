@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react'
 import { SiWhatsapp } from '@icons-pack/react-simple-icons'
+import { AnchorLink } from '../ui/AnchorLink'
+import { Button } from '../ui/Button'
+import { InputField } from '../ui/InputField'
 
 const EVENT_TYPE_OPTIONS = [
   'Wedding Planning',
@@ -125,9 +128,6 @@ export function ContactForm({ preselectedEventType = '' }) {
     }
   }
 
-  const inputBaseClass =
-    'w-full rounded-xl border bg-bg-main px-4 py-3 text-sm text-primary placeholder:text-muted/70 transition-colors duration-200 focus:outline-none focus:border-gold-primary focus:ring-1 focus:ring-gold-primary'
-
   const todayIso = new Date().toISOString().split('T')[0]
 
   return (
@@ -176,7 +176,7 @@ export function ContactForm({ preselectedEventType = '' }) {
             >
               Full Name <span className="text-accent">*</span>
             </label>
-            <input
+            <InputField
               id="fullName"
               name="fullName"
               type="text"
@@ -185,8 +185,7 @@ export function ContactForm({ preselectedEventType = '' }) {
               onChange={handleChange}
               placeholder="Ananya Patnaik"
               aria-invalid={Boolean(errors.fullName)}
-              className={`${inputBaseClass} ${errors.fullName ? 'border-rose-500/80' : 'border-gold-subtle'
-                }`}
+              className={errors.fullName ? 'border-rose-500/80' : ''}
             />
             {errors.fullName && (
               <p className="mt-1 text-xs text-rose-500">{errors.fullName}</p>
@@ -200,7 +199,7 @@ export function ContactForm({ preselectedEventType = '' }) {
             >
               Email Address <span className="text-accent">*</span>
             </label>
-            <input
+            <InputField
               id="email"
               name="email"
               type="email"
@@ -209,8 +208,7 @@ export function ContactForm({ preselectedEventType = '' }) {
               onChange={handleChange}
               placeholder="ananya@example.com"
               aria-invalid={Boolean(errors.email)}
-              className={`${inputBaseClass} ${errors.email ? 'border-rose-500/80' : 'border-gold-subtle'
-                }`}
+              className={errors.email ? 'border-rose-500/80' : ''}
             />
             {errors.email && (
               <p className="mt-1 text-xs text-rose-500">{errors.email}</p>
@@ -338,7 +336,8 @@ export function ContactForm({ preselectedEventType = '' }) {
           >
             Your Vision &amp; Details <span className="text-accent">*</span>
           </label>
-          <textarea
+          <InputField
+            as="textarea"
             id="message"
             name="message"
             rows={4}
@@ -347,8 +346,7 @@ export function ContactForm({ preselectedEventType = '' }) {
             onChange={handleChange}
             placeholder="Tell us about your preferred destination, aesthetic vision, rituals, or catering preferences..."
             aria-invalid={Boolean(errors.message)}
-            className={`${inputBaseClass} resize-y ${errors.message ? 'border-rose-500/80' : 'border-gold-subtle'
-              }`}
+            className={`resize-y ${errors.message ? 'border-rose-500/80' : ''}`}
           />
           {errors.message && (
             <p className="mt-1 text-xs text-rose-500">{errors.message}</p>
@@ -356,7 +354,7 @@ export function ContactForm({ preselectedEventType = '' }) {
         </div>
 
         {/* Submit Button */}
-        <button
+        <Button
           type="submit"
           disabled={status === 'submitting'}
           className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-gold-primary via-gold-champagne to-gold-deep px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.16em] text-obsidian shadow-[var(--shadow-gold)] transition-all duration-300 hover:brightness-105 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
@@ -372,7 +370,7 @@ export function ContactForm({ preselectedEventType = '' }) {
               <Send className="h-4 w-4" />
             </>
           )}
-        </button>
+        </Button>
       </form>
       <div
         className='my-10 flex items-center gap-2 justify-center'
@@ -382,7 +380,7 @@ export function ContactForm({ preselectedEventType = '' }) {
         <span className="h-1.5 w-1.5 rotate-45 bg-gold-primary" />
         <span className="h-[1px] w-10 bg-gradient-to-l from-transparent to-gold-primary" />
       </div>
-      <a
+      <AnchorLink
         href="https://wa.me/917008863529"
         className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-gold-primary via-gold-champagne to-gold-deep px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.16em] text-obsidian shadow-[var(--shadow-gold)] transition-all duration-300 hover:brightness-105 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
         target="_blank"
@@ -390,7 +388,7 @@ export function ContactForm({ preselectedEventType = '' }) {
       >
         <span>Connect on Whatsapp</span>
         <SiWhatsapp size={16} />
-      </a>
+      </AnchorLink>
     </div>
   )
 }

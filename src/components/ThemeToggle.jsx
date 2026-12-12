@@ -1,11 +1,12 @@
 import React from 'react'
 import { Moon, Sun } from 'lucide-react'
+import { Button } from './ui/Button'
 
 export function ThemeToggle({ theme, onToggle, forceLightOnHero = false }) {
   const isDark = theme === 'dark'
 
   return (
-    <button
+    <Button
       type="button"
       onClick={onToggle}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -24,6 +25,6 @@ export function ThemeToggle({ theme, onToggle, forceLightOnHero = false }) {
       ) : (
         <Moon className="h-[18px] w-[18px] transition-transform duration-300 rotate-0" />
       )}
-    </button>
+    </Button>
   )
 }

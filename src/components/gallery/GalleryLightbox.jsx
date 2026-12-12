@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react'
 import { ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react'
-import { FALLBACK_GALLERY_IMAGE } from '../data/galleryImages'
+import { FALLBACK_GALLERY_IMAGE } from '../../data/galleryImages'
+import { Button } from '../ui/Button'
+import { Chip } from '../ui/Chip'
 
 export function GalleryLightbox({
   images,
@@ -61,7 +63,7 @@ export function GalleryLightbox({
       onClick={onClose}
     >
       {/* Close Button */}
-      <button
+      <Button
         ref={closeBtnRef}
         type="button"
         onClick={(e) => {
@@ -72,11 +74,11 @@ export function GalleryLightbox({
         className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold-primary/45 bg-black/65 text-ivory hover:border-gold-champagne hover:text-gold-champagne transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary cursor-pointer"
       >
         <X className="h-5 w-5" />
-      </button>
+      </Button>
 
       {/* Previous Button */}
       {images.length > 1 && (
-        <button
+        <Button
           type="button"
           onClick={(e) => {
             e.stopPropagation()
@@ -86,7 +88,7 @@ export function GalleryLightbox({
           className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 inline-flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-gold-primary/40 bg-black/65 text-ivory hover:border-gold-champagne hover:text-gold-champagne transition-colors cursor-pointer"
         >
           <ChevronLeft className="h-6 w-6" />
-        </button>
+        </Button>
       )}
 
       {/* Main Content Frame */}
@@ -109,9 +111,9 @@ export function GalleryLightbox({
         <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 w-full px-1 text-ivory">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="rounded-full border border-gold-primary/45 bg-gold-primary/15 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-champagne">
+              <Chip className="rounded-full border border-gold-primary/45 bg-gold-primary/15 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-champagne">
                 {activeImage.category}
-              </span>
+              </Chip>
               {activeImage.location && (
                 <span className="inline-flex items-center gap-1 text-xs text-sandstone">
                   <MapPin className="h-3.5 w-3.5 text-gold-primary" />
@@ -132,7 +134,7 @@ export function GalleryLightbox({
 
       {/* Next Button */}
       {images.length > 1 && (
-        <button
+        <Button
           type="button"
           onClick={(e) => {
             e.stopPropagation()
@@ -142,7 +144,7 @@ export function GalleryLightbox({
           className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 inline-flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-gold-primary/40 bg-black/65 text-ivory hover:border-gold-champagne hover:text-gold-champagne transition-colors cursor-pointer"
         >
           <ChevronRight className="h-6 w-6" />
-        </button>
+        </Button>
       )}
     </div>
   )

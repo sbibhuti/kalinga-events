@@ -1,23 +1,21 @@
-import React from 'react'
-import { Expand, MapPin } from 'lucide-react'
-import { FALLBACK_GALLERY_IMAGE } from '../data/galleryImages'
+import React from "react";
+import { Expand, MapPin } from "lucide-react";
+import { FALLBACK_GALLERY_IMAGE } from "../../data/galleryImages";
+import { Button } from "../ui/Button";
+import { Chip } from "../ui/Chip";
 
-export function GalleryGrid({
-  images,
-  onImageClick,
-  variant = 'preview',
-}) {
-  if (variant === 'preview') {
+export function GalleryGrid({ images, onImageClick, variant = "preview" }) {
+  if (variant === "preview") {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[230px] sm:auto-rows-[250px] gap-4 sm:gap-5 grid-flow-dense">
         {images.map((item, idx) => (
-          <button
+          <Button
             key={item.id}
             type="button"
             onClick={() => onImageClick(item, idx)}
             aria-label={`View ${item.title} (${item.category})`}
             className={`group relative overflow-hidden rounded-2xl border border-gold-subtle bg-bg-secondary text-left shadow-[var(--shadow-card)] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary cursor-pointer ${
-              item.featuredSpan || ''
+              item.featuredSpan || ""
             }`}
           >
             <img
@@ -25,7 +23,7 @@ export function GalleryGrid({
               alt={item.alt}
               loading="lazy"
               onError={(e) => {
-                e.currentTarget.src = FALLBACK_GALLERY_IMAGE
+                e.currentTarget.src = FALLBACK_GALLERY_IMAGE;
               }}
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
@@ -47,9 +45,9 @@ export function GalleryGrid({
 
             {/* Bottom Caption Overlay */}
             <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-              <span className="inline-block rounded-full border border-gold-primary/45 bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-champagne backdrop-blur-sm">
+              <Chip className="inline-block rounded-full border border-gold-primary/45 bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-champagne backdrop-blur-sm">
                 {item.category}
-              </span>
+              </Chip>
               <h3 className="mt-2 font-editorial text-lg sm:text-xl font-semibold text-ivory leading-snug">
                 {item.title}
               </h3>
@@ -60,30 +58,32 @@ export function GalleryGrid({
                 </p>
               )}
             </div>
-          </button>
+          </Button>
         ))}
       </div>
-    )
+    );
   }
 
   // Masonry / Editorial columns layout for the Full-Screen Gallery Dialog
   return (
     <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-5 space-y-5">
       {images.map((item, idx) => (
-        <button
+        <Button
           key={item.id}
           type="button"
           onClick={() => onImageClick(item, idx)}
           aria-label={`Open ${item.title} in lightbox`}
           className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-gold-subtle bg-bg-secondary text-left shadow-[var(--shadow-card)] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary cursor-pointer"
         >
-          <div className={`w-full overflow-hidden ${item.aspect || 'aspect-[4/3]'}`}>
+          <div
+            className={`w-full overflow-hidden ${item.aspect || "aspect-[4/3]"}`}
+          >
             <img
               src={item.src}
               alt={item.alt}
               loading="lazy"
               onError={(e) => {
-                e.currentTarget.src = FALLBACK_GALLERY_IMAGE
+                e.currentTarget.src = FALLBACK_GALLERY_IMAGE;
               }}
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
@@ -99,9 +99,9 @@ export function GalleryGrid({
           </span>
 
           <div className="absolute inset-x-0 bottom-0 p-4">
-            <span className="inline-block rounded-full border border-gold-primary/45 bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-champagne backdrop-blur-sm">
+            <Chip className="inline-block rounded-full border border-gold-primary/45 bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-champagne backdrop-blur-sm">
               {item.category}
-            </span>
+            </Chip>
             <h3 className="mt-1.5 font-editorial text-lg font-semibold text-ivory leading-snug">
               {item.title}
             </h3>
@@ -112,8 +112,8 @@ export function GalleryGrid({
               </p>
             )}
           </div>
-        </button>
+        </Button>
       ))}
     </div>
-  )
+  );
 }

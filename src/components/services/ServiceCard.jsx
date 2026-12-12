@@ -8,7 +8,9 @@ import {
   Sparkles,
   UtensilsCrossed,
 } from 'lucide-react'
-import { FALLBACK_GALLERY_IMAGE } from '../data/galleryImages'
+import { FALLBACK_GALLERY_IMAGE } from '../../data/galleryImages'
+import { Button } from '../ui/Button'
+import { Chip } from '../ui/Chip'
 
 const ICON_MAP = {
   HeartHandshake,
@@ -59,11 +61,12 @@ export function ServiceCard({ service, onExplore }) {
           {service.highlights && (
             <ul className="mt-4 flex flex-wrap gap-1.5">
               {service.highlights.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full border border-gold-subtle bg-[var(--bg-secondary)]/70 px-2.5 py-0.5 text-[11px] font-medium text-muted"
-                >
-                  {tag}
+                <li key={tag}>
+                  <Chip
+                    className="rounded-full border border-gold-subtle bg-[var(--bg-secondary)]/70 px-2.5 py-0.5 text-[11px] font-medium text-muted"
+                  >
+                    {tag}
+                  </Chip>
                 </li>
               ))}
             </ul>
@@ -71,14 +74,14 @@ export function ServiceCard({ service, onExplore }) {
         </div>
 
         <div className="mt-6 pt-4 border-t border-gold-subtle">
-          <button
+          <Button
             type="button"
             onClick={() => onExplore(service.title)}
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-accent transition-all duration-300 hover:gap-2.5 cursor-pointer"
           >
             <span>Explore More</span>
             <ArrowUpRight className="h-4 w-4" />
-          </button>
+          </Button>
         </div>
       </div>
     </article>

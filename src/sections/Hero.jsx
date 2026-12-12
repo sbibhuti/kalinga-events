@@ -2,6 +2,8 @@ import React from 'react'
 import { ArrowRight, ChevronDown, Sparkles } from 'lucide-react'
 import { HERO_CONTENT } from '../data/navigation'
 import { FALLBACK_GALLERY_IMAGE } from '../data/galleryImages'
+import { AnchorLink } from '../components/ui/AnchorLink'
+import { Chip } from '../components/ui/Chip'
 
 export function Hero({ onNavigate }) {
   return (
@@ -34,7 +36,8 @@ export function Hero({ onNavigate }) {
       {/* Centered Editorial Content */}
       <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-24 pb-20 text-center">
         {/* Samarkan Cultural Accent */}
-        <div
+        <Chip
+          as="div"
           className="animate-fade-up inline-flex items-center gap-2.5 rounded-full border border-gold-primary/35 bg-black/45 px-4 py-1.5 backdrop-blur-md"
           style={{ animationDelay: '60ms' }}
         >
@@ -42,7 +45,7 @@ export function Hero({ onNavigate }) {
           <span className="font-samarkan text-base sm:text-lg text-gold-champagne tracking-wider">
             {HERO_CONTENT.samarkanTag}
           </span>
-        </div>
+        </Chip>
 
         {/* Uppercase Tagline */}
         <p
@@ -81,7 +84,7 @@ export function Hero({ onNavigate }) {
           className="animate-fade-up mt-9 flex flex-col sm:flex-row items-center justify-center gap-4"
           style={{ animationDelay: '380ms' }}
         >
-          <a
+          <AnchorLink
             href="#services"
             onClick={(e) => {
               e.preventDefault()
@@ -91,9 +94,9 @@ export function Hero({ onNavigate }) {
           >
             <span>{HERO_CONTENT.primaryCta}</span>
             <ArrowRight className="h-4 w-4" />
-          </a>
+          </AnchorLink>
 
-          <a
+          <AnchorLink
             href="#contact"
             onClick={(e) => {
               e.preventDefault()
@@ -102,12 +105,12 @@ export function Hero({ onNavigate }) {
             className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-gold-primary/65 bg-black/35 px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-ivory backdrop-blur-sm transition-all duration-300 hover:border-gold-champagne hover:bg-gold-primary/15 hover:-translate-y-0.5"
           >
             <span>{HERO_CONTENT.secondaryCta}</span>
-          </a>
+          </AnchorLink>
         </div>
       </div>
 
       {/* Scroll-Down Indicator */}
-      <a
+      <AnchorLink
         href="#about"
         onClick={(e) => {
           e.preventDefault()
@@ -118,7 +121,7 @@ export function Hero({ onNavigate }) {
       >
         <span className="text-[10px] uppercase tracking-[0.28em]">Discover</span>
         <ChevronDown className="h-5 w-5 animate-float-slow" />
-      </a>
+      </AnchorLink>
     </section>
   )
 }

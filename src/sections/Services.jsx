@@ -1,8 +1,8 @@
 import React from 'react'
 import { SERVICES } from '../data/services'
 import { useInView } from '../hooks/useInView'
-import { SectionHeading } from './SectionHeading'
-import { ServiceCard } from './ServiceCard'
+import { SectionHeading } from '../components/SectionHeading'
+import { ServiceCard } from '../components/services/ServiceCard'
 
 export function Services({ onSelectService }) {
   const { ref, isVisible } = useInView({ threshold: 0.08 })
@@ -14,9 +14,8 @@ export function Services({ onSelectService }) {
       className="surface-secondary py-20 sm:py-28 border-b border-gold-subtle"
     >
       <div
-        className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 reveal-section ${
-          isVisible ? 'is-visible' : ''
-        }`}
+        className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 reveal-section ${isVisible ? 'is-visible' : ''
+          }`}
       >
         <SectionHeading
           label="OUR SERVICES"

@@ -1,57 +1,18 @@
-import React, { useEffect, useState } from 'react'
-import { ArrowRight, Award, Gem, Sparkles } from 'lucide-react'
-import { ABOUT_CONTENT } from '../data/navigation'
-import { FALLBACK_GALLERY_IMAGE } from '../data/galleryImages'
-import { useInView } from '../hooks/useInView'
-import { SectionHeading } from './SectionHeading'
+import { ArrowRight, Award, Gem, Sparkles } from "lucide-react";
+import { ABOUT_CONTENT } from "../data/navigation";
+import { FALLBACK_GALLERY_IMAGE } from "../data/galleryImages";
+import { useInView } from "../hooks/useInView";
+import { SectionHeading } from "../components/SectionHeading";
+import { AnchorLink } from "../components/ui/AnchorLink";
+import { Counter } from "../components/ui/Counter";
 
-function AnimatedCounter({ target, suffix = '', start }) {
-  const [count, setCount] = useState(0)
-
-  useEffect(() => {
-    if (!start) return
-
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    if (prefersReducedMotion) {
-      setCount(target)
-      return
-    }
-
-    let frameId
-    const duration = 1400
-    const startTime = performance.now()
-
-    const step = (now) => {
-      const progress = Math.min((now - startTime) / duration, 1)
-      // Ease out cubic
-      const eased = 1 - Math.pow(1 - progress, 3)
-      setCount(Math.round(eased * target))
-      if (progress < 1) {
-        frameId = requestAnimationFrame(step)
-      }
-    }
-
-    frameId = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(frameId)
-  }, [start, target])
-
-  return (
-    <span>
-      {count}
-      {suffix}
-    </span>
-  )
-}
-
-const VALUE_ICONS = [Sparkles, Award, Gem]
+const VALUE_ICONS = [Sparkles, Award, Gem];
 
 export function About({ onNavigate }) {
-  const { ref: sectionRef, isVisible } = useInView({ threshold: 0.12 })
-  const { ref: statsRef, isVisible: statsVisible } = useInView({ threshold: 0.2 })
+  const { ref: sectionRef, isVisible } = useInView({ threshold: 0.12 });
+  const { ref: statsRef, isVisible: statsVisible } = useInView({
+    threshold: 0.2,
+  });
 
   return (
     <section
@@ -60,8 +21,9 @@ export function About({ onNavigate }) {
       className="surface-main py-20 sm:py-28 border-b border-gold-subtle"
     >
       <div
-        className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 reveal-section ${isVisible ? 'is-visible' : ''
-          }`}
+        className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 reveal-section ${
+          isVisible ? "is-visible" : ""
+        }`}
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left: Editorial Photography Composition */}
@@ -72,7 +34,7 @@ export function About({ onNavigate }) {
                 alt={ABOUT_CONTENT.imageAlt}
                 loading="lazy"
                 onError={(e) => {
-                  e.currentTarget.src = FALLBACK_GALLERY_IMAGE
+                  e.currentTarget.src = FALLBACK_GALLERY_IMAGE;
                 }}
                 className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
               />
@@ -121,7 +83,7 @@ export function About({ onNavigate }) {
             {/* Three Core Values */}
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
               {ABOUT_CONTENT.values.map((val, idx) => {
-                const IconComponent = VALUE_ICONS[idx % VALUE_ICONS.length]
+                const IconComponent = VALUE_ICONS[idx % VALUE_ICONS.length];
                 return (
                   <div
                     key={val.title}
@@ -137,22 +99,22 @@ export function About({ onNavigate }) {
                       {val.description}
                     </p>
                   </div>
-                )
+                );
               })}
             </div>
 
             <div className="mt-9">
-              <a
+              <AnchorLink
                 href="#services"
                 onClick={(e) => {
-                  e.preventDefault()
-                  onNavigate('services')
+                  e.preventDefault();
+                  onNavigate("services");
                 }}
                 className="inline-flex items-center gap-2.5 rounded-full border border-gold-primary/55 px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent transition-all duration-300 hover:bg-accent hover:text-primary"
               >
                 <span>Discover Our Story</span>
                 <ArrowRight className="h-4 w-4" />
-              </a>
+              </AnchorLink>
             </div>
           </div>
         </div>
@@ -166,7 +128,7 @@ export function About({ onNavigate }) {
             {ABOUT_CONTENT.stats.map((stat) => (
               <div key={stat.label} className="text-center lg:px-6">
                 <p className="font-editorial text-4xl sm:text-5xl font-semibold text-accent">
-                  <AnimatedCounter
+                  <Counter
                     target={stat.value}
                     suffix={stat.suffix}
                     start={statsVisible}
@@ -181,5 +143,5 @@ export function About({ onNavigate }) {
         </div>
       </div>
     </section>
-  )
+  );
 }

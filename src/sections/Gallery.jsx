@@ -1,34 +1,35 @@
-import React, { useMemo, useRef, useState } from 'react'
-import { Plus } from 'lucide-react'
-import { GALLERY_IMAGES, GALLERY_PREVIEW_COUNT } from '../data/galleryImages'
-import { useInView } from '../hooks/useInView'
-import { SectionHeading } from './SectionHeading'
-import { GalleryGrid } from './GalleryGrid'
-import { GalleryDialog } from './GalleryDialog'
-import { GalleryLightbox } from './GalleryLightbox'
+import React, { useMemo, useRef, useState } from "react";
+import { Plus } from "lucide-react";
+import { GALLERY_IMAGES, GALLERY_PREVIEW_COUNT } from "../data/galleryImages";
+import { useInView } from "../hooks/useInView";
+import { SectionHeading } from "../components/SectionHeading";
+import { GalleryGrid } from "../components/gallery/GalleryGrid";
+import { GalleryDialog } from "../components/gallery/GalleryDialog";
+import { GalleryLightbox } from "../components/gallery/GalleryLightbox";
+import { Button } from "../components/ui/Button";
 
 export function Gallery() {
-  const { ref, isVisible } = useInView({ threshold: 0.08 })
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const { ref, isVisible } = useInView({ threshold: 0.08 });
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [lightboxState, setLightboxState] = useState({
     images: [],
     index: null,
-  })
-  const viewAllButtonRef = useRef(null)
+  });
+  const viewAllButtonRef = useRef(null);
 
   // Strictly 15 images in the initial gallery preview
   const previewImages = useMemo(
     () => GALLERY_IMAGES.slice(0, GALLERY_PREVIEW_COUNT),
-    []
-  )
+    [],
+  );
 
   const openLightbox = (imagesList, index) => {
-    setLightboxState({ images: imagesList, index })
-  }
+    setLightboxState({ images: imagesList, index });
+  };
 
   const closeLightbox = () => {
-    setLightboxState({ images: [], index: null })
-  }
+    setLightboxState({ images: [], index: null });
+  };
 
   return (
     <section
@@ -38,7 +39,7 @@ export function Gallery() {
     >
       <div
         className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 reveal-section ${
-          isVisible ? 'is-visible' : ''
+          isVisible ? "is-visible" : ""
         }`}
       >
         <SectionHeading
@@ -59,7 +60,7 @@ export function Gallery() {
 
         {/* Centered CTA to Open Full-Screen Gallery */}
         <div className="mt-12 text-center">
-          <button
+          <Button
             ref={viewAllButtonRef}
             type="button"
             onClick={() => setIsDialogOpen(true)}
@@ -67,9 +68,10 @@ export function Gallery() {
           >
             <span>View All Gallery</span>
             <Plus className="h-4 w-4" />
-          </button>
+          </Button>
           <p className="mt-3 text-xs text-muted">
-            Showing {previewImages.length} featured highlights · {GALLERY_IMAGES.length} total stories inside
+            Showing {previewImages.length} featured highlights ·{" "}
+            {GALLERY_IMAGES.length} total stories inside
           </p>
         </div>
       </div>
@@ -94,5 +96,5 @@ export function Gallery() {
         restoreFocus={!isDialogOpen}
       />
     </section>
-  )
+  );
 }
